@@ -1,242 +1,1212 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Danil Lobanov — Senior Backend Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Lato:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danil Lobanov — Senior Backend Engineer</title>
+    <style id="theme-vars">
+/* Source: editorial-portfolio-spec */
+
+:root {
+  /* bg */
+  --background: #0a0a0a;
+  --card: #111111;
+  --popover: #161616;
+  --muted: #1a1a1a;
+
+  /* text */
+  --foreground: #ededed;
+  --card-foreground: #ededed;
+  --popover-foreground: #ededed;
+  --primary-foreground: #0a0a0a;
+  --secondary-foreground: #ffffff;
+  --muted-foreground: #888888;
+  --accent-foreground: #ededed;
+  --destructive-foreground: #ffffff;
+
+  /* accent */
+  --primary: #c8ff00;
+  --secondary: #444444;
+  --accent: #1a1a1a;
+  --input: #1a1a1a;
+  --ring: #c8ff00;
+
+  /* border */
+  --border: #1e1e1e;
+
+  /* status */
+  --destructive: #ef4444;
+
+  /* chart */
+  --chart-1: #c8ff00;
+  --chart-2: #6366f1;
+  --chart-3: #f59e0b;
+  --chart-4: #3b82f6;
+  --chart-5: #ec4899;
+
+  /* sidebar */
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #ededed;
+  --sidebar-primary: #c8ff00;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #111111;
+  --sidebar-accent-foreground: #ededed;
+  --sidebar-border: #1e1e1e;
+  --sidebar-ring: #c8ff00;
+
+  /* font */
+  --font-sans: Inter;
+  --font-serif: Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* radius */
+  --radius: 0.75rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+
+  /* shadow */
+  --shadow-x: 0px;
+  --shadow-y: 4px;
+  --shadow-blur: 24px;
+  --shadow-spread: 0px;
+  --shadow-opacity: 0.15;
+  --shadow-color: #000000;
+  --shadow-2xs: 0px 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-xs: 0px 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0px 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow: 0px 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0px 4px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0px 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0px 12px 48px rgba(0, 0, 0, 0.45);
+  --shadow-2xl: 0px 16px 64px rgba(0, 0, 0, 0.5);
+
+  /* tracking */
+  --tracking-normal: -0.02em;
+
+  /* spacing */
+  --spacing: 0.25rem;
+}
+
+.dark {
+  /* bg */
+  --background: #0a0a0a;
+  --card: #111111;
+  --popover: #161616;
+  --muted: #1a1a1a;
+
+  /* text */
+  --foreground: #ededed;
+  --card-foreground: #ededed;
+  --popover-foreground: #ededed;
+  --primary-foreground: #0a0a0a;
+  --secondary-foreground: #ffffff;
+  --muted-foreground: #888888;
+  --accent-foreground: #ededed;
+  --destructive-foreground: #ffffff;
+
+  /* accent */
+  --primary: #c8ff00;
+  --secondary: #444444;
+  --accent: #1a1a1a;
+  --input: #1a1a1a;
+  --ring: #c8ff00;
+
+  /* border */
+  --border: #1e1e1e;
+
+  /* status */
+  --destructive: #ef4444;
+
+  /* chart */
+  --chart-1: #c8ff00;
+  --chart-2: #6366f1;
+  --chart-3: #f59e0b;
+  --chart-4: #3b82f6;
+  --chart-5: #ec4899;
+
+  /* sidebar */
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #ededed;
+  --sidebar-primary: #c8ff00;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #111111;
+  --sidebar-accent-foreground: #ededed;
+  --sidebar-border: #1e1e1e;
+  --sidebar-ring: #c8ff00;
+
+  /* font */
+  --font-sans: Inter;
+  --font-serif: Georgia, serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* radius */
+  --radius: 0.75rem;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+
+  /* shadow */
+  --shadow-x: 0px;
+  --shadow-y: 4px;
+  --shadow-blur: 24px;
+  --shadow-spread: 0px;
+  --shadow-opacity: 0.15;
+  --shadow-color: #000000;
+  --shadow-2xs: 0px 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-xs: 0px 2px 4px rgba(0, 0, 0, 0.2);
+  --shadow-sm: 0px 2px 8px rgba(0, 0, 0, 0.25);
+  --shadow: 0px 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0px 4px 24px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0px 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0px 12px 48px rgba(0, 0, 0, 0.45);
+  --shadow-2xl: 0px 16px 64px rgba(0, 0, 0, 0.5);
+
+  /* tracking */
+  --tracking-normal: -0.02em;
+
+  /* spacing */
+  --spacing: 0.25rem;
+}
+
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.1/dist/index.global.js"></script>
+    <script src="https://unpkg.com/lucide@1.8.0/dist/umd/lucide.min.js"></script>
+    <style type="text/tailwindcss">
+  @theme inline {
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --radius-sm: var(--radius-sm);
+    --radius-md: var(--radius-md);
+    --radius-lg: var(--radius-lg);
+    --radius-xl: var(--radius-xl);
+  }
+  @layer base {
+    body { background: var(--background); color: var(--foreground); }
+    td, th { @apply break-words; word-break: break-all; word-break: auto-phrase; }
+    th { @apply whitespace-nowrap; }
+  }
+    </style>
+    <style id="semantic-token-fallback">
+      .bg-background { background-color: var(--background); }
+      .text-background { color: var(--background); }
+      .border-background { border-color: var(--background); }
+      .ring-background { --tw-ring-color: var(--background); }
+      .bg-foreground { background-color: var(--foreground); }
+      .text-foreground { color: var(--foreground); }
+      .border-foreground { border-color: var(--foreground); }
+      .ring-foreground { --tw-ring-color: var(--foreground); }
+      .bg-card { background-color: var(--card); }
+      .text-card { color: var(--card); }
+      .border-card { border-color: var(--card); }
+      .ring-card { --tw-ring-color: var(--card); }
+      .bg-card-foreground { background-color: var(--card-foreground); }
+      .text-card-foreground { color: var(--card-foreground); }
+      .border-card-foreground { border-color: var(--card-foreground); }
+      .ring-card-foreground { --tw-ring-color: var(--card-foreground); }
+      .bg-popover { background-color: var(--popover); }
+      .text-popover { color: var(--popover); }
+      .border-popover { border-color: var(--popover); }
+      .ring-popover { --tw-ring-color: var(--popover); }
+      .bg-popover-foreground { background-color: var(--popover-foreground); }
+      .text-popover-foreground { color: var(--popover-foreground); }
+      .border-popover-foreground { border-color: var(--popover-foreground); }
+      .ring-popover-foreground { --tw-ring-color: var(--popover-foreground); }
+      .bg-primary { background-color: var(--primary); }
+      .text-primary { color: var(--primary); }
+      .border-primary { border-color: var(--primary); }
+      .ring-primary { --tw-ring-color: var(--primary); }
+      .bg-primary-foreground { background-color: var(--primary-foreground); }
+      .text-primary-foreground { color: var(--primary-foreground); }
+      .border-primary-foreground { border-color: var(--primary-foreground); }
+      .ring-primary-foreground { --tw-ring-color: var(--primary-foreground); }
+      .bg-secondary { background-color: var(--secondary); }
+      .text-secondary { color: var(--secondary); }
+      .border-secondary { border-color: var(--secondary); }
+      .ring-secondary { --tw-ring-color: var(--secondary); }
+      .bg-secondary-foreground { background-color: var(--secondary-foreground); }
+      .text-secondary-foreground { color: var(--secondary-foreground); }
+      .border-secondary-foreground { border-color: var(--secondary-foreground); }
+      .ring-secondary-foreground { --tw-ring-color: var(--secondary-foreground); }
+      .bg-muted { background-color: var(--muted); }
+      .text-muted { color: var(--muted); }
+      .border-muted { border-color: var(--muted); }
+      .ring-muted { --tw-ring-color: var(--muted); }
+      .bg-muted-foreground { background-color: var(--muted-foreground); }
+      .text-muted-foreground { color: var(--muted-foreground); }
+      .border-muted-foreground { border-color: var(--muted-foreground); }
+      .ring-muted-foreground { --tw-ring-color: var(--muted-foreground); }
+      .bg-accent { background-color: var(--accent); }
+      .text-accent { color: var(--accent); }
+      .border-accent { border-color: var(--accent); }
+      .ring-accent { --tw-ring-color: var(--accent); }
+      .bg-accent-foreground { background-color: var(--accent-foreground); }
+      .text-accent-foreground { color: var(--accent-foreground); }
+      .border-accent-foreground { border-color: var(--accent-foreground); }
+      .ring-accent-foreground { --tw-ring-color: var(--accent-foreground); }
+      .bg-destructive { background-color: var(--destructive); }
+      .text-destructive { color: var(--destructive); }
+      .border-destructive { border-color: var(--destructive); }
+      .ring-destructive { --tw-ring-color: var(--destructive); }
+      .bg-destructive-foreground { background-color: var(--destructive-foreground); }
+      .text-destructive-foreground { color: var(--destructive-foreground); }
+      .border-destructive-foreground { border-color: var(--destructive-foreground); }
+      .ring-destructive-foreground { --tw-ring-color: var(--destructive-foreground); }
+      .bg-border { background-color: var(--border); }
+      .text-border { color: var(--border); }
+      .border-border { border-color: var(--border); }
+      .ring-border { --tw-ring-color: var(--border); }
+      .bg-input { background-color: var(--input); }
+      .text-input { color: var(--input); }
+      .border-input { border-color: var(--input); }
+      .ring-input { --tw-ring-color: var(--input); }
+      .bg-ring { background-color: var(--ring); }
+      .text-ring { color: var(--ring); }
+      .border-ring { border-color: var(--ring); }
+      .ring-ring { --tw-ring-color: var(--ring); }
+      .bg-chart-1 { background-color: var(--chart-1); }
+      .text-chart-1 { color: var(--chart-1); }
+      .border-chart-1 { border-color: var(--chart-1); }
+      .ring-chart-1 { --tw-ring-color: var(--chart-1); }
+      .bg-chart-2 { background-color: var(--chart-2); }
+      .text-chart-2 { color: var(--chart-2); }
+      .border-chart-2 { border-color: var(--chart-2); }
+      .ring-chart-2 { --tw-ring-color: var(--chart-2); }
+      .bg-chart-3 { background-color: var(--chart-3); }
+      .text-chart-3 { color: var(--chart-3); }
+      .border-chart-3 { border-color: var(--chart-3); }
+      .ring-chart-3 { --tw-ring-color: var(--chart-3); }
+      .bg-chart-4 { background-color: var(--chart-4); }
+      .text-chart-4 { color: var(--chart-4); }
+      .border-chart-4 { border-color: var(--chart-4); }
+      .ring-chart-4 { --tw-ring-color: var(--chart-4); }
+      .bg-chart-5 { background-color: var(--chart-5); }
+      .text-chart-5 { color: var(--chart-5); }
+      .border-chart-5 { border-color: var(--chart-5); }
+      .ring-chart-5 { --tw-ring-color: var(--chart-5); }
+      .bg-sidebar { background-color: var(--sidebar); }
+      .text-sidebar { color: var(--sidebar); }
+      .border-sidebar { border-color: var(--sidebar); }
+      .ring-sidebar { --tw-ring-color: var(--sidebar); }
+      .bg-sidebar-foreground { background-color: var(--sidebar-foreground); }
+      .text-sidebar-foreground { color: var(--sidebar-foreground); }
+      .border-sidebar-foreground { border-color: var(--sidebar-foreground); }
+      .ring-sidebar-foreground { --tw-ring-color: var(--sidebar-foreground); }
+      .bg-sidebar-primary { background-color: var(--sidebar-primary); }
+      .text-sidebar-primary { color: var(--sidebar-primary); }
+      .border-sidebar-primary { border-color: var(--sidebar-primary); }
+      .ring-sidebar-primary { --tw-ring-color: var(--sidebar-primary); }
+      .bg-sidebar-primary-foreground { background-color: var(--sidebar-primary-foreground); }
+      .text-sidebar-primary-foreground { color: var(--sidebar-primary-foreground); }
+      .border-sidebar-primary-foreground { border-color: var(--sidebar-primary-foreground); }
+      .ring-sidebar-primary-foreground { --tw-ring-color: var(--sidebar-primary-foreground); }
+      .bg-sidebar-accent { background-color: var(--sidebar-accent); }
+      .text-sidebar-accent { color: var(--sidebar-accent); }
+      .border-sidebar-accent { border-color: var(--sidebar-accent); }
+      .ring-sidebar-accent { --tw-ring-color: var(--sidebar-accent); }
+      .bg-sidebar-accent-foreground { background-color: var(--sidebar-accent-foreground); }
+      .text-sidebar-accent-foreground { color: var(--sidebar-accent-foreground); }
+      .border-sidebar-accent-foreground { border-color: var(--sidebar-accent-foreground); }
+      .ring-sidebar-accent-foreground { --tw-ring-color: var(--sidebar-accent-foreground); }
+    </style>
+    <style>
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      [data-icon] {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        -webkit-mask-size: contain;
+        mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        mask-position: center;
+        background-color: currentColor;
+      }
+    </style>
 </head>
-<body>
+<body class="min-h-screen font-sans antialiased">
+    <main>
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <span class="top-bar__name">Danil Lobanov</span>
+            <span class="top-bar__status">
+                <span class="top-bar__dot" aria-hidden="true"></span>
+                Available for work
+            </span>
+        </header>
 
-  <!-- ============ FIXED BACKGROUND ============ -->
-  <div class="bg-fixed" id="bgFixed"></div>
-  <div class="bg-overlay"></div>
+        <!-- Hero -->
+        <section class="hero" id="top">
+            <img class="hero__bg" src="images/hero-pixel.jpg" alt="" aria-hidden="true" />
+            <p class="hero__eyebrow">Backend Engineer</p>
+            <h1 class="hero__title">
+                Backend engineer who builds distributed systems that scale
+            </h1>
+            <p class="hero__intro">
+                Hi, I'm Danil Lobanov. 5+ years building high-throughput backend services for
+                real-time gaming platforms, B2B SaaS, and IoT products. I care about reliability
+                under load, clean architecture, and shipping fast without sacrificing quality.
+            </p>
+            <a class="hero__scroll" href="#about" aria-label="Scroll to About">
+                <span>Scroll</span>
+                <span class="hero__scroll-line" aria-hidden="true"></span>
+            </a>
+        </section>
 
-  <!-- ============ PARTICLE CANVAS ============ -->
-  <canvas id="particleCanvas"></canvas>
+        <!-- About -->
+        <section class="section" id="about">
+            <p class="section__label">About</p>
+            <div class="section__body">
+                <p>
+                    I'm a Senior Backend Engineer with 5+ years of experience building distributed,
+                    high-throughput backend systems for real-time platforms, B2B SaaS, CRM, IoT,
+                    and game backend products.
+                </p>
+                <p>
+                    My core strength is designing backend services that stay reliable under load —
+                    .NET 8, ASP.NET Core, PostgreSQL, Redis, RabbitMQ, MassTransit, Kafka, gRPC,
+                    SignalR, Docker, Kubernetes, and observability.
+                </p>
+                <p>
+                    When I'm not building backends, you'll find me exploring AI tools, experimenting
+                    with side projects, or studying distributed systems theory.
+                </p>
+            </div>
+        </section>
 
-  <!-- ============ CUSTOM CURSOR ============ -->
-  <div class="cursor-glow" id="cursorGlow"></div>
-  <div class="cursor-dot" id="cursorDot"></div>
+        <!-- Experience -->
+        <section class="section" id="experience">
+            <p class="section__label">Experience</p>
 
-  <!-- ============ MAIN HERO ============ -->
-  <main class="main-hero" id="mainHero">
-    <div class="hero-content">
-      <h1 class="hero-name">
-        <span class="name-word" data-delay="0">Danil</span>
-        <span class="name-word" data-delay="0.2">Lobanov</span>
-      </h1>
-      <div class="hero-role" data-scramble>Senior Backend Engineer</div>
-      <p class="hero-tagline" data-scramble>.NET &middot; Distributed Systems &middot; Real-Time Platforms</p>
+            <!-- APPFOX -->
+            <article class="company">
+                <h2 class="company__name">APPFOX</h2>
+                <img class="company__art" src="images/exp-game-pixel.jpg" alt="Pixel art: multiplayer game backend" loading="lazy" />
+                <p class="company__role">
+                    Senior Game Backend Engineer
+                    <span class="company__sep" aria-hidden="true">·</span>
+                    <span class="company__date">Oct 2025 — Present</span>
+                </p>
+                <p class="company__desc">
+                    Engineering a hybrid matchmaking service using Redis and PostgreSQL on Azure
+                    Kubernetes Service. Redesigned the combat simulation backend with CQRS and
+                    stateless processing, and replaced HTTP polling with SignalR real-time channels.
+                </p>
+                <ul class="achievements">
+                    <li class="achievements__item">Reduced queue time by 60% for concurrent multiplayer sessions</li>
+                    <li class="achievements__item">Increased combat simulation throughput 4x without additional infrastructure</li>
+                    <li class="achievements__item">Reduced game traffic by 40% by replacing HTTP polling with SignalR</li>
+                    <li class="achievements__item">Implemented distributed transaction orchestration with MassTransit Saga across 4 services</li>
+                    <li class="achievements__item">Built Kubernetes deployment workflows with Helm, GitLab CI/CD, zero-downtime releases</li>
+                </ul>
+                <div class="tags">
+                    <span class="tag">C#</span>
+                    <span class="tag">Redis</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">AKS</span>
+                    <span class="tag">SignalR</span>
+                    <span class="tag">MassTransit</span>
+                    <span class="tag">Helm</span>
+                    <span class="tag">GitLab CI</span>
+                </div>
+            </article>
 
+            <!-- Valletta -->
+            <article class="company">
+                <h2 class="company__name">Valletta Software Development</h2>
+                <img class="company__art" src="images/exp-crm-pixel.jpg" alt="Pixel art: CRM notification system" loading="lazy" />
+                <p class="company__role">
+                    .NET Backend Engineer · CRM
+                    <span class="company__sep" aria-hidden="true">·</span>
+                    <span class="company__date">Mar 2023 — Sep 2025</span>
+                </p>
+                <p class="company__desc">
+                    Built backend services for a B2B recruitment CRM used by HR teams across Europe.
+                    Designed asynchronous notification pipelines and optimized reporting workflows
+                    for high-volume operations.
+                </p>
+                <ul class="achievements">
+                    <li class="achievements__item">Built candidate management, notifications, analytics, and reporting services</li>
+                    <li class="achievements__item">Designed async notification pipelines with RabbitMQ, MassTransit, SMTP, Telegram</li>
+                    <li class="achievements__item">Optimized PostgreSQL and Redis-backed reporting for high-volume CRM operations</li>
+                    <li class="achievements__item">Delivered REST APIs with .NET 6/8, ASP.NET Core, EF Core, CQRS, MediatR, Docker</li>
+                    <li class="achievements__item">Improved backend quality through integration tests, xUnit, NSubstitute, CI/CD</li>
+                </ul>
+                <div class="tags">
+                    <span class="tag">.NET 8</span>
+                    <span class="tag">EF Core</span>
+                    <span class="tag">RabbitMQ</span>
+                    <span class="tag">PostgreSQL</span>
+                    <span class="tag">Redis</span>
+                    <span class="tag">Docker</span>
+                    <span class="tag">GitHub Actions</span>
+                </div>
+            </article>
 
-    </div>
+            <!-- Empire of Bloom -->
+            <article class="company company--last">
+                <h2 class="company__name">Empire of Bloom</h2>
+                <img class="company__art" src="images/exp-iot-pixel.jpg" alt="Pixel art: IoT smart container platform" loading="lazy" />
+                <p class="company__role">
+                    .NET Backend Engineer · IoT
+                    <span class="company__sep" aria-hidden="true">·</span>
+                    <span class="company__date">Sep 2021 — Feb 2023</span>
+                </p>
+                <p class="company__desc">
+                    Developed .NET microservices for an IoT smart container platform handling task
+                    scheduling, telemetry, and sensor monitoring. Built gRPC and message-driven
+                    communication between internal services.
+                </p>
+                <ul class="achievements">
+                    <li class="achievements__item">Developed microservices for task scheduling, telemetry, and sensor monitoring</li>
+                    <li class="achievements__item">Built gRPC and message-driven communication between internal services</li>
+                    <li class="achievements__item">Integrated MQTT, Modbus RTU, RabbitMQ, Azure IoT Hub for real-time data</li>
+                    <li class="achievements__item">Improved service reliability with automated tests, CI/CD, structured logging</li>
+                </ul>
+                <div class="tags">
+                    <span class="tag">.NET</span>
+                    <span class="tag">gRPC</span>
+                    <span class="tag">MQTT</span>
+                    <span class="tag">Azure IoT Hub</span>
+                    <span class="tag">Docker</span>
+                    <span class="tag">PostgreSQL</span>
+                </div>
+            </article>
+        </section>
 
-    <!-- ============ BOTTOM NAV ============ -->
-    <nav class="bottom-nav">
-      <button class="nav-btn" data-magnetic data-panel="about">
-        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg></span>
-        <span class="nav-label">About</span>
-      </button>
-      <button class="nav-btn" data-magnetic data-panel="skills">
-        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
-        <span class="nav-label">Skills</span>
-      </button>
-      <button class="nav-btn" data-magnetic data-panel="experience">
-        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a4 4 0 00-8 0v2"/></svg></span>
-        <span class="nav-label">Experience</span>
-      </button>
-      <button class="nav-btn" data-magnetic data-panel="education">
-        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 10l-10-6-10 6 10 6 10-6z"/><path d="M6 12v4"/><path d="M18 12v4"/><path d="M2 16l10 6 10-6"/></svg></span>
-        <span class="nav-label">Education</span>
-      </button>
-      <button class="nav-btn" data-magnetic data-panel="resume">
-        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg></span>
-        <span class="nav-label">Resume</span>
-      </button>
+        <!-- Education -->
+        <section class="section" id="education">
+            <p class="section__label">Education</p>
+            <h2 class="section__heading">M.Sc. Software Engineering</h2>
+            <p class="education__subtitle">
+                MEPhI, Moscow, Russia
+                <span class="company__sep" aria-hidden="true">·</span>
+                2024 — 2026
+                <span class="company__sep" aria-hidden="true">·</span>
+                GPA 3.7
+            </p>
+            <p class="company__desc">
+                Specializing in distributed systems and AI-driven platform architecture.
+            </p>
 
-      <a href="mailto:danil.lobanov@outlook.com" class="nav-btn magnetic" data-magnetic>
-        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v16H4z"/><polyline points="4,4 12,12 20,4"/></svg></span>
-        <span class="nav-label">Email</span>
-      </a>
+            <div class="thesis">
+                <p class="thesis__label">Thesis Project</p>
+                <h3 class="thesis__title">Modular HR Platform with AI Orchestrator</h3>
+                <p class="thesis__desc">
+                    Designing a modular HR platform with an AI orchestrator powered by Semantic
+                    Kernel to automate onboarding workflows, employee engagement tracking, and
+                    post-hire analytics. The system leverages LLM-based reasoning, vector search
+                    (pgvector), and event-driven microservices.
+                </p>
+            </div>
 
-      <a href="https://linkedin.com/in/envydany" target="_blank" rel="noopener" class="nav-btn magnetic" data-magnetic>
-        <span class="nav-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span>
-        <span class="nav-label">LinkedIn</span>
-      </a>
-    </nav>
-  </main>
+            <div class="tags tags--mt">
+                <span class="tag">Distributed Systems</span>
+                <span class="tag">Cloud-Native Architecture</span>
+                <span class="tag">Database Internals</span>
+                <span class="tag">DevOps Pipelines</span>
+                <span class="tag">Software QA</span>
+                <span class="tag">Go</span>
+                <span class="tag">Java</span>
+            </div>
+        </section>
 
-  <!-- ============ CENTER MODAL: ABOUT ============ -->
-  <div class="modal" id="modal-about">
-    <button class="modal-close" data-close>&times;</button>
-    <div class="modal-scroll">
-      <h2 class="modal-title" data-scramble>About Me</h2>
-      <p>Senior Backend Engineer with 5+ years of experience building distributed, high-throughput backend systems for real-time platforms, B2B SaaS, CRM, IoT, and game backend products.</p>
-      <p>My core strength is designing backend services that stay reliable under load: .NET 8, ASP.NET Core, PostgreSQL, Redis, RabbitMQ, MassTransit, Kafka, gRPC, SignalR, Docker, Kubernetes, CI/CD, observability, and automated testing.</p>
-      <p>Recently, I worked on online game backend systems including matchmaking, real-time communication, server-authoritative flows, distributed transactions, and microservice orchestration on Kubernetes. Previously, I built backend services for a European recruitment CRM and an IoT smart container platform.</p>
-      <p>I'm interested in international Senior Backend Engineer roles focused on distributed systems, platform backend, real-time infrastructure, B2B SaaS, gaming backend, and cloud-native services.</p>
-    </div>
-  </div>
+        <!-- Skills -->
+        <section class="section" id="skills">
+            <p class="section__label">Skills</p>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h3 class="skill-category__title">Backend</h3>
+                    <div class="tags">
+                        <span class="tag">C#</span>
+                        <span class="tag">Golang</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">NodeJS</span>
+                        <span class="tag">.NET 8-10</span>
+                        <span class="tag">ASP.NET Core</span>
+                        <span class="tag">EF Core</span>
+                        <span class="tag">PostgreSQL</span>
+                        <span class="tag">Redis</span>
+                        <span class="tag">MongoDB</span>
+                    </div>
+                </div>
 
-  <!-- ============ CENTER MODAL: SKILLS ============ -->
-  <div class="modal" id="modal-skills">
-    <button class="modal-close" data-close>&times;</button>
-    <div class="modal-scroll">
-      <h2 class="modal-title" data-scramble>Technical Skills</h2>
-      <div class="skills-grid-modal">
-        <div class="skill-block">
-          <h4>Product & Delivery</h4>
-          <div class="skill-tags">
-            <span class="tag">MVP Scoping</span><span class="tag">User Stories</span><span class="tag">Acceptance Criteria</span><span class="tag">Agile/Iterative</span><span class="tag">Stakeholder Alignment</span>
-          </div>
-        </div>
-        <div class="skill-block">
-          <h4>Backend</h4>
-          <div class="skill-tags">
-            <span class="tag">C#</span><span class="tag">Golang</span><span class="tag">Java</span><span class="tag">NodeJS</span><span class="tag">.NET 8-10</span><span class="tag">ASP.NET Core</span><span class="tag">EF Core</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">MongoDB</span>
-          </div>
-        </div>
-        <div class="skill-block">
-          <h4>Frontend</h4>
-          <div class="skill-tags">
-            <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Next.js</span><span class="tag">Vite</span><span class="tag">Tailwind CSS</span><span class="tag">Avalonia UI</span>
-          </div>
-        </div>
-        <div class="skill-block">
-          <h4>Integration & APIs</h4>
-          <div class="skill-tags">
-            <span class="tag">REST</span><span class="tag">gRPC</span><span class="tag">RabbitMQ</span><span class="tag">Kafka</span><span class="tag">MQTT</span><span class="tag">Azure Service Bus</span><span class="tag">SignalR</span><span class="tag">WebSockets</span>
-          </div>
-        </div>
-        <div class="skill-block">
-          <h4>Cloud & DevOps</h4>
-          <div class="skill-tags">
-            <span class="tag">AKS</span><span class="tag">Azure IoT Hub</span><span class="tag">Azure Functions</span><span class="tag">App Service</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Terraform</span><span class="tag">GitHub Actions</span><span class="tag">GitLab CI</span>
-          </div>
-        </div>
-        <div class="skill-block">
-          <h4>AI & ML</h4>
-          <div class="skill-tags">
-            <span class="tag">Semantic Kernel</span><span class="tag">OpenAI API</span><span class="tag">Anthropic API</span><span class="tag">Google Gemini</span><span class="tag">pgvector</span><span class="tag">Embeddings</span><span class="tag">Prompt Engineering</span>
-          </div>
-        </div>
-        <div class="skill-block">
-          <h4>AI Tools</h4>
-          <div class="skill-tags">
-            <span class="tag">Codex</span><span class="tag">Kimi 2.6</span><span class="tag">Claude</span>
-          </div>
-        </div>
-        <div class="skill-block">
-          <h4>Testing</h4>
-          <div class="skill-tags">
-            <span class="tag">xUnit</span><span class="tag">Moq</span><span class="tag">NSubstitute</span><span class="tag">Integration Tests</span><span class="tag">Testcontainers</span><span class="tag">WebApplicationFactory</span>
-          </div>
-        </div>
-        <div class="skill-block">
-          <h4>Architecture</h4>
-          <div class="skill-tags">
-            <span class="tag">Microservices</span><span class="tag">CQRS</span><span class="tag">MediatR</span><span class="tag">DDD</span><span class="tag">Clean Architecture</span><span class="tag">Minimal APIs</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
+                <div class="skill-category">
+                    <h3 class="skill-category__title">Integration &amp; APIs</h3>
+                    <div class="tags">
+                        <span class="tag">REST</span>
+                        <span class="tag">gRPC</span>
+                        <span class="tag">RabbitMQ</span>
+                        <span class="tag">Kafka</span>
+                        <span class="tag">MQTT</span>
+                        <span class="tag">Azure Service Bus</span>
+                        <span class="tag">SignalR</span>
+                        <span class="tag">WebSockets</span>
+                    </div>
+                </div>
 
-  <!-- ============ CENTER MODAL: EXPERIENCE ============ -->
-  <div class="modal" id="modal-experience">
-    <button class="modal-close" data-close>&times;</button>
-    <div class="modal-scroll">
-      <h2 class="modal-title" data-scramble>Experience</h2>
-      <div class="exp-list">
-        <div class="exp-row">
-          <div class="exp-top"><span class="exp-role">Senior Game Backend Engineer</span><span class="exp-badge">Current</span></div>
-          <div class="exp-company">APPFOX · Full-time · Remote · Oct 2025 – Present · 8 mos</div>
-          <ul>
-            <li>Engineered a hybrid matchmaking service using Redis and PostgreSQL on Azure Kubernetes Service, reducing queue time by 60% for concurrent multiplayer sessions.</li>
-            <li>Redesigned the combat simulation backend with CQRS, MediatR, and stateless processing, increasing throughput by 4x without additional infrastructure.</li>
-            <li>Replaced HTTP polling with SignalR real-time channels, reducing game traffic by 40% and improving connection reliability.</li>
-            <li>Implemented distributed transaction orchestration with MassTransit Saga across Identity, Gateway, Combat, and Inventory services.</li>
-            <li>Built Kubernetes deployment workflows with Helm, GitLab CI/CD, automated rollback, and zero-downtime release support.</li>
-          </ul>
-        </div>
-        <div class="exp-row">
-          <div class="exp-top"><span class="exp-role">.NET Backend Engineer · CRM</span></div>
-          <div class="exp-company">Valletta Software Development · Mar 2023 – Sep 2025 · 2 yrs 7 mos · Malta · Remote</div>
-          <ul>
-            <li>Built backend services for a B2B recruitment CRM used by HR teams across Europe, covering candidate management, notifications, analytics, and reporting.</li>
-            <li>Designed asynchronous notification pipelines with RabbitMQ, MassTransit, SMTP, and Telegram integrations.</li>
-            <li>Optimized PostgreSQL and Redis-backed reporting workflows, improving performance and reliability for high-volume CRM operations.</li>
-            <li>Delivered REST APIs and backend services with .NET 6/8, ASP.NET Core, EF Core, CQRS, MediatR, Docker, and GitHub Actions.</li>
-            <li>Improved backend quality through integration tests, xUnit, NSubstitute, CI/CD checks, and clearer service boundaries.</li>
-          </ul>
-        </div>
-        <div class="exp-row">
-          <div class="exp-top"><span class="exp-role">.NET Backend Engineer · IoT</span></div>
-          <div class="exp-company">Empire of Bloom · Full-time · Sep 2021 – Feb 2023 · 1 yr 6 mos · Guangzhou, Guangdong, China</div>
-          <ul>
-            <li>Developed .NET microservices for an IoT smart container platform handling task scheduling, telemetry, sensor monitoring, and reporting.</li>
-            <li>Built gRPC and message-driven communication between internal services and IoT device workflows.</li>
-            <li>Integrated MQTT, Modbus RTU, RabbitMQ, PostgreSQL, Docker, and Azure IoT Hub for real-time operational data processing.</li>
-            <li>Improved service reliability with automated tests, CI/CD workflows, structured logging, and production observability.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
+                <div class="skill-category">
+                    <h3 class="skill-category__title">Cloud &amp; DevOps</h3>
+                    <div class="tags">
+                        <span class="tag">AKS</span>
+                        <span class="tag">Azure IoT Hub</span>
+                        <span class="tag">Azure Functions</span>
+                        <span class="tag">Docker</span>
+                        <span class="tag">Kubernetes</span>
+                        <span class="tag">Terraform</span>
+                        <span class="tag">GitHub Actions</span>
+                        <span class="tag">GitLab CI</span>
+                    </div>
+                </div>
 
-  <!-- ============ CENTER MODAL: EDUCATION ============ -->
-  <div class="modal" id="modal-education">
-    <button class="modal-close" data-close>&times;</button>
-    <div class="modal-scroll center">
-      <h2 class="modal-title" data-scramble>Education</h2>
-      <div class="edu-card" id="eduCard">
-        <svg class="corner corner-tl" viewBox="0 0 12 12"><path d="M0 12 L0 0 L12 0" stroke="#D4A76A" stroke-width="1.5" fill="none" stroke-dasharray="24" stroke-dashoffset="24"/></svg>
-        <svg class="corner corner-tr" viewBox="0 0 12 12"><path d="M0 0 L12 0 L12 12" stroke="#D4A76A" stroke-width="1.5" fill="none" stroke-dasharray="24" stroke-dashoffset="24"/></svg>
-        <svg class="corner corner-bl" viewBox="0 0 12 12"><path d="M0 0 L0 12 L12 12" stroke="#D4A76A" stroke-width="1.5" fill="none" stroke-dasharray="24" stroke-dashoffset="24"/></svg>
-        <svg class="corner corner-br" viewBox="0 0 12 12"><path d="M12 0 L12 12 L0 12" stroke="#D4A76A" stroke-width="1.5" fill="none" stroke-dasharray="24" stroke-dashoffset="24"/></svg>
-        <div class="edu-degree">M.Sc. Software Engineering</div>
-        <div class="edu-school">MEPhI, Moscow, Russia</div>
-        <div class="edu-period">2024 – 2026 · GPA 3.7</div>
-      </div>
+                <div class="skill-category">
+                    <h3 class="skill-category__title">Architecture</h3>
+                    <div class="tags">
+                        <span class="tag">Microservices</span>
+                        <span class="tag">CQRS</span>
+                        <span class="tag">MediatR</span>
+                        <span class="tag">DDD</span>
+                        <span class="tag">Clean Architecture</span>
+                        <span class="tag">Minimal APIs</span>
+                    </div>
+                </div>
 
-      <div class="edu-project">
-        <h4>Thesis Project</h4>
-        <p>Designing a modular HR platform with an AI orchestrator powered by Semantic Kernel to automate onboarding workflows, employee engagement tracking, and post-hire analytics. The system leverages LLM-based reasoning, vector search (pgvector), and event-driven microservices to reduce manual HR overhead and improve retention metrics through intelligent, automated nudges and feedback loops.</p>
-      </div>
+                <div class="skill-category">
+                    <h3 class="skill-category__title">Frontend</h3>
+                    <div class="tags">
+                        <span class="tag">React</span>
+                        <span class="tag">TypeScript</span>
+                        <span class="tag">Next.js</span>
+                        <span class="tag">Vite</span>
+                        <span class="tag">Tailwind CSS</span>
+                    </div>
+                </div>
 
-      <div class="edu-coursework">
-        <h4>Coursework</h4>
-        <p>Distributed Systems, Cloud-Native Architecture, Database Internals, DevOps Pipelines, Software QA, Go, Java.</p>
-      </div>
-    </div>
-  </div>
+                <div class="skill-category">
+                    <h3 class="skill-category__title">AI &amp; ML</h3>
+                    <div class="tags">
+                        <span class="tag">Semantic Kernel</span>
+                        <span class="tag">OpenAI API</span>
+                        <span class="tag">Anthropic API</span>
+                        <span class="tag">Google Gemini</span>
+                        <span class="tag">pgvector</span>
+                        <span class="tag">Embeddings</span>
+                    </div>
+                </div>
 
-  <!-- ============ CENTER MODAL: RESUME ============ -->
-  <div class="modal" id="modal-resume">
-    <button class="modal-close" data-close>&times;</button>
-    <div class="modal-scroll center">
-      <h2 class="modal-title" data-scramble>Resume</h2>
+                <div class="skill-category">
+                    <h3 class="skill-category__title">Testing</h3>
+                    <div class="tags">
+                        <span class="tag">xUnit</span>
+                        <span class="tag">Moq</span>
+                        <span class="tag">NSubstitute</span>
+                        <span class="tag">Integration Tests</span>
+                        <span class="tag">Testcontainers</span>
+                    </div>
+                </div>
 
-      <div class="resume-actions">
-        <a href="Danil_Lobanov_Resume_Universal.pdf" target="_blank" class="resume-action-btn view-btn" data-magnetic>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-          View
-        </a>
-        <a href="Danil_Lobanov_Resume_Universal.pdf" download class="resume-action-btn download-btn" data-magnetic>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7,10 12,15 17,10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Download
-        </a>
-      </div>
-    </div>
-  </div>
+                <div class="skill-category">
+                    <h3 class="skill-category__title">Product</h3>
+                    <div class="tags">
+                        <span class="tag">MVP Scoping</span>
+                        <span class="tag">User Stories</span>
+                        <span class="tag">Agile</span>
+                        <span class="tag">Stakeholder Alignment</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-  <!-- ============ BACKDROP ============ -->
-  <div class="modal-backdrop" id="modalBackdrop"></div>
+        <!-- Contact -->
+        <section class="section" id="contact">
+            <p class="section__label">Get in touch</p>
+            <h2 class="section__heading">Let's build something reliable.</h2>
+            <p class="company__desc contact__text">
+                Available for international Senior Backend Engineer roles — distributed systems,
+                platform backend, real-time infrastructure, gaming backend, and cloud-native services.
+            </p>
+            <div class="contact-links">
+                <a class="contact-link" href="mailto:danil.lobanov@outlook.com">Email</a>
+                <a class="contact-link" href="https://linkedin.com/in/envydany" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a class="contact-link" href="#" download>Resume</a>
+            </div>
+            <footer class="footer">
+                Danil Lobanov · Senior Backend Engineer · 2026
+            </footer>
+        </section>
+    </main>
 
-  <script src="js/main.js"></script>
+    <style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* Base */
+html { scroll-behavior: smooth; }
+body {
+    font-family: var(--font-sans), sans-serif;
+    letter-spacing: var(--tracking-normal);
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Top Bar */
+.top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background-color: rgba(10, 10, 10, 0.8);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+.top-bar__name {
+    font-weight: 700;
+    color: var(--foreground);
+}
+.top-bar__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--muted-foreground);
+    font-weight: 500;
+}
+.top-bar__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--primary);
+    box-shadow: 0 0 0 0 var(--primary);
+    animation: pulse 2s ease-out infinite;
+}
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(200, 255, 0, 0.6); }
+    70% { box-shadow: 0 0 0 8px rgba(200, 255, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(200, 255, 0, 0); }
+}
+
+/* Hero */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 8rem 2rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.hero__eyebrow {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted-foreground);
+    margin-bottom: 2rem;
+    font-weight: 500;
+}
+.hero__title {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    max-width: 900px;
+    color: var(--foreground);
+}
+.hero__intro {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--muted-foreground);
+    max-width: 600px;
+    line-height: 1.6;
+    margin-top: 2rem;
+}
+.hero__scroll {
+    margin-top: 4rem;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted-foreground);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+.hero__scroll:hover { color: var(--foreground); }
+.hero__scroll-line {
+    display: block;
+    width: 1px;
+    height: 48px;
+    background-color: var(--border);
+    position: relative;
+    overflow: hidden;
+}
+.hero__scroll-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background-color: var(--primary);
+    animation: scroll-line 2s ease-in-out infinite;
+}
+@keyframes scroll-line {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(200%); }
+}
+
+/* Sections */
+.section {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 6rem 2rem;
+}
+.section__label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted-foreground);
+    margin-bottom: 3rem;
+    font-weight: 500;
+}
+.section__heading {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+}
+.section__body {
+    max-width: 680px;
+}
+.section__body p {
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    color: var(--muted-foreground);
+    margin-bottom: 1.5rem;
+}
+.section__body p:last-child { margin-bottom: 0; }
+
+/* Company / Experience blocks */
+.company {
+    margin-bottom: 6rem;
+}
+.company--last { margin-bottom: 0; }
+.company__name {
+    font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--foreground);
+    margin-bottom: 0.75rem;
+}
+.company__role {
+    font-size: 1rem;
+    color: var(--foreground);
+    font-weight: 500;
+}
+.company__sep {
+    color: var(--muted-foreground);
+    margin: 0 0.5rem;
+}
+.company__date {
+    color: var(--muted-foreground);
+    font-weight: 400;
+}
+.company__desc {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--muted-foreground);
+    margin: 1.5rem 0;
+    max-width: 720px;
+}
+
+/* Achievements */
+.achievements {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem 0;
+}
+.achievements__item {
+    position: relative;
+    padding-left: 1.5rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--foreground);
+}
+.achievements__item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.65em;
+    width: 6px;
+    height: 1px;
+    background-color: var(--primary);
+    opacity: 0.7;
+}
+.achievements__item:last-child { margin-bottom: 0; }
+
+/* Tags */
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+}
+.tags--mt { margin-top: 2rem; }
+.tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.375rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    color: var(--muted-foreground);
+    font-family: var(--font-mono);
+    line-height: 1;
+    white-space: nowrap;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+.tag:hover {
+    border-color: var(--primary);
+    color: var(--foreground);
+}
+
+/* Education */
+.education__subtitle {
+    font-size: 1.0625rem;
+    color: var(--muted-foreground);
+    margin-top: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+.thesis {
+    padding: 2rem;
+    border-left: 2px solid var(--primary);
+    background-color: var(--card);
+    border-radius: var(--radius);
+    margin: 2rem 0;
+}
+.thesis__label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: var(--muted-foreground);
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+}
+.thesis__title {
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.3;
+    color: var(--foreground);
+    margin-bottom: 1rem;
+    letter-spacing: -0.01em;
+}
+.thesis__desc {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--muted-foreground);
+    margin: 0;
+}
+
+/* Skills */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+}
+.skill-category__title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--foreground);
+    margin-bottom: 1rem;
+}
+.skill-category .tags { margin-top: 0; }
+
+/* Contact */
+.contact__text { margin-bottom: 0; }
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    margin-top: 2rem;
+}
+.contact-link {
+    color: var(--foreground);
+    text-decoration: none;
+    font-size: 1rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2px;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+.contact-link:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+.footer {
+    margin-top: 6rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8125rem;
+    color: var(--muted-foreground);
+}
+
+/* Fade-in animation for sections */
+@keyframes fade-in {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+.section, .hero {
+    animation: fade-in 0.8s ease-out backwards;
+}
+.hero { animation-delay: 0.1s; }
+
+/* Responsive */
+@media (max-width: 768px) {
+    .top-bar { padding: 0.875rem 1.25rem; font-size: 11px; }
+    .hero { padding: 6rem 1.5rem 3rem; }
+    .section { padding: 4rem 1.5rem; }
+    .skills-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-links { flex-direction: column; gap: 1.25rem; }
+    .company { margin-bottom: 4rem; }
+    .thesis { padding: 1.5rem; }
+    .footer { margin-top: 4rem; }
+}
+
+/* === Pixel Art Images === */
+
+/* Hero background */
+.hero { position: relative; overflow: hidden; }
+.hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.15;
+    z-index: 0;
+    filter: contrast(1.2) brightness(0.8);
+    animation: hero-bg-float 20s ease-in-out infinite alternate;
+}
+.hero > *:not(.hero__bg) { position: relative; z-index: 1; }
+
+@keyframes hero-bg-float {
+    0% { transform: scale(1) translateY(0); }
+    100% { transform: scale(1.05) translateY(-10px); }
+}
+
+/* Company pixel art */
+.company { position: relative; }
+.company__art {
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    margin: 1.5rem 0 2rem;
+    opacity: 0.7;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    image-rendering: pixelated;
+}
+.company__art:hover {
+    opacity: 1;
+    transform: translateY(-2px);
+}
+
+/* === Animations === */
+
+/* Section fade-in on scroll */
+.section, .company {
+    animation: fade-up 0.8s ease forwards;
+    opacity: 0;
+}
+.section { animation-delay: 0.1s; }
+.company:nth-child(2) { animation-delay: 0.2s; }
+.company:nth-child(3) { animation-delay: 0.3s; }
+.company:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hero entrance animation */
+.hero__eyebrow {
+    animation: fade-in 0.8s ease 0.2s forwards;
+    opacity: 0;
+}
+.hero__title {
+    animation: fade-up 0.8s ease 0.4s forwards;
+    opacity: 0;
+}
+.hero__intro {
+    animation: fade-up 0.8s ease 0.6s forwards;
+    opacity: 0;
+}
+.hero__scroll {
+    animation: fade-in 0.8s ease 1s forwards;
+    opacity: 0;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Scroll indicator bounce */
+.hero__scroll-line {
+    animation: scroll-bounce 2s ease-in-out infinite;
+}
+
+@keyframes scroll-bounce {
+    0%, 100% { transform: translateY(0); opacity: 0.5; }
+    50% { transform: translateY(8px); opacity: 1; }
+}
+
+/* Status dot pulse */
+.top-bar__dot {
+    animation: dot-pulse 2s ease-in-out infinite;
+}
+
+@keyframes dot-pulse {
+    0%, 100% { 
+        box-shadow: 0 0 0 0 var(--primary);
+        opacity: 1;
+    }
+    50% { 
+        box-shadow: 0 0 0 6px transparent;
+        opacity: 0.7;
+    }
+}
+
+/* Tag hover animation */
+.tag {
+    transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.tag:hover {
+    transform: translateY(-1px);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* Contact link hover */
+.contact-link {
+    transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.contact-link:hover {
+    transform: translateY(-1px);
+}
+
+/* Achievement items slide-in */
+.achievements__item {
+    animation: slide-in-left 0.5s ease forwards;
+    opacity: 0;
+}
+.achievements__item:nth-child(1) { animation-delay: 0.1s; }
+.achievements__item:nth-child(2) { animation-delay: 0.15s; }
+.achievements__item:nth-child(3) { animation-delay: 0.2s; }
+.achievements__item:nth-child(4) { animation-delay: 0.25s; }
+.achievements__item:nth-child(5) { animation-delay: 0.3s; }
+
+@keyframes slide-in-left {
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Company art pixel shimmer */
+.company__art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Skills category hover */
+.skill-category {
+    transition: transform 0.3s ease;
+}
+.skill-category:hover {
+    transform: translateY(-2px);
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* Mobile responsive for images */
+@media (max-width: 768px) {
+    .company__art {
+        max-width: 100%;
+    }
+    .hero__bg {
+        opacity: 0.1;
+    }
+}
+    </style>
+    <script>lucide.createIcons();</script>
 </body>
 </html>
