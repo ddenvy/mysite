@@ -112,7 +112,7 @@
         }
         .hero .container {
             max-width: none;
-            padding: 0 4rem;
+            padding: 0 3rem;
             width: 100%;
         }
         @media (max-width: 960px) {
@@ -225,25 +225,28 @@
         }
         .hero__inner {
             display: grid;
-            grid-template-columns: 1fr auto;
-            gap: 4rem;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 3rem;
             align-items: center;
+            justify-content: center;
             width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
         }
         .hero__content {
-            max-width: 640px;
+            max-width: 100%;
         }
         .hero__avatar--large {
-            width: min(360px, 30vw);
+            width: 100%;
+            max-width: 520px;
             height: auto;
-            min-width: 240px;
             aspect-ratio: 4 / 5;
-            border-radius: 16px;
+            border-radius: 18px;
             position: relative;
-            flex-shrink: 0;
             opacity: 0;
             animation: fadeInRight 1s ease 0.3s forwards;
             overflow: hidden;
+            justify-self: center;
         }
         .hero__avatar--large::before {
             content: '';
