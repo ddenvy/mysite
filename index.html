@@ -1,1441 +1,1164 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Danil Lobanov — Scientific Software Engineer</title>
-    <meta name="description" content="Danil Lobanov — Senior Software Engineer building instrument-connected, data-integrity-focused systems. .NET, lab software, IoT, AI/LLM.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    <style>
-        /* ─── Reset & base ─── */
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-        :root {
-            --deep-blue: #0a2463;
-            --mid-blue: #1e3a8a;
-            --accent-blue: #3b82f6;
-            --glow-blue: #60a5fa;
-            --crimson: #dc2626;
-            --bright-red: #ef4444;
-            --glow-red: #f87171;
-            --bg: #030712;
-            --bg-soft: #0f172a;
-            --bg-card: rgba(15, 23, 42, 0.6);
-            --text: #f1f5f9;
-            --text-soft: #94a3b8;
-            --text-muted: #64748b;
-            --border: rgba(148, 163, 184, 0.15);
-            --border-hover: rgba(59, 130, 246, 0.4);
-        }
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            font-size: 16px;
-            overflow-x: hidden;
-        }
-        a { color: inherit; text-decoration: none; }
-        img { max-width: 100%; display: block; }
-        ul { list-style: none; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danil Lobanov — Indie Game Developer</title>
+  <meta
+    name="description"
+    content="Game portfolio of Danil Lobanov — indie game developer building 3D/2D WebGL & WeChat Mini Games and Unity 6 PC experiences: Sakura Blade Squad, Steal the Golden Egg, and Polar Dawn."
+  />
+  <meta property="og:title" content="Danil Lobanov — Indie Game Developer" />
+  <meta
+    property="og:description"
+    content="Playable browser & WeChat Mini Game demos — Sakura Blade Squad, Steal the Golden Egg — plus upcoming Unity 6 arctic survival horror Polar Dawn."
+  />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ddenvy.tech/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
-        /* ─── Animated background ─── */
-        .bg-grid {
-            position: fixed;
-            inset: 0;
-            z-index: -2;
-            background-image:
-                linear-gradient(rgba(59, 130, 246, 0.04) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(59, 130, 246, 0.04) 1px, transparent 1px);
-            background-size: 48px 48px;
-            mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
-            -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 80%);
-        }
-        .bg-orb {
-            position: fixed;
-            z-index: -1;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.45;
-            pointer-events: none;
-        }
-        .bg-orb--blue {
-            width: 600px;
-            height: 600px;
-            background: radial-gradient(circle, var(--accent-blue) 0%, transparent 70%);
-            top: -200px;
-            left: -150px;
-            animation: float-blue 18s ease-in-out infinite;
-        }
-        .bg-orb--red {
-            width: 500px;
-            height: 500px;
-            background: radial-gradient(circle, var(--crimson) 0%, transparent 70%);
-            top: 100px;
-            right: -100px;
-            animation: float-red 22s ease-in-out infinite;
-        }
-        .bg-orb--purple {
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, #7c3aed 0%, transparent 70%);
-            bottom: 10%;
-            left: 30%;
-            animation: float-purple 25s ease-in-out infinite;
-            opacity: 0.25;
-        }
-        @keyframes float-blue {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(100px, 50px) scale(1.1); }
-            66% { transform: translate(-50px, 100px) scale(0.95); }
-        }
-        @keyframes float-red {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(-80px, 60px) scale(1.15); }
-            66% { transform: translate(60px, -40px) scale(0.9); }
-        }
-        @keyframes float-purple {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(100px, -80px) scale(1.2); }
-        }
+    :root {
+      --bg: #07090f;
+      --bg-elev: #0d111b;
+      --bg-card: rgba(16, 21, 34, 0.78);
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f3f5fa;
+      --text-soft: #a3aec2;
+      --text-muted: #6f7c95;
+      --sakura: #fb7185;
+      --gold: #f59e0b;
+      --ice: #38bdf8;
+      --emerald: #34d399;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    }
 
-        /* ─── Layout ─── */
-        .container {
-            max-width: 1400px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 0 3rem;
-        }
-        .hero .container {
-            max-width: none;
-            padding: 0 3rem;
-            width: 100%;
-        }
-        @media (max-width: 960px) {
-            .hero__inner {
-                grid-template-columns: 1fr;
-                gap: 2.5rem;
-                text-align: center;
-            }
-            .hero__content { max-width: 100%; }
-            .hero__avatar--large {
-                order: -1;
-                width: min(260px, 60vw);
-                min-width: auto;
-                margin: 0 auto;
-                aspect-ratio: 4 / 5;
-            }
-            .hero__cta, .hero__meta {
-                justify-content: center;
-            }
-        }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
 
-        /* ─── Top nav ─── */
-        .nav {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            background: rgba(3, 7, 18, 0.7);
-            backdrop-filter: saturate(180%) blur(16px);
-            -webkit-backdrop-filter: saturate(180%) blur(16px);
-            border-bottom: 1px solid var(--border);
-        }
-        .nav__inner {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            height: 60px;
-        }
-        .nav__name {
-            font-weight: 700;
-            font-size: 0.875rem;
-            letter-spacing: -0.01em;
-            background: linear-gradient(135deg, var(--glow-blue), var(--glow-red));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .nav__links {
-            display: flex;
-            gap: 1.75rem;
-            font-size: 0.8125rem;
-            color: var(--text-soft);
-        }
-        .nav__links a {
-            transition: all 0.2s ease;
-            position: relative;
-        }
-        .nav__links a::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: -4px;
-            width: 0;
-            height: 2px;
-            background: linear-gradient(90deg, var(--accent-blue), var(--crimson));
-            transition: width 0.3s ease;
-        }
-        .nav__links a:hover {
-            color: var(--text);
-        }
-        .nav__links a:hover::after {
-            width: 100%;
-        }
-        .nav__status {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.75rem;
-            color: var(--text-soft);
-            font-weight: 500;
-        }
-        .nav__dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #22c55e;
-            position: relative;
-            box-shadow: 0 0 10px rgba(34, 197, 94, 0.6);
-        }
-        .nav__dot::after {
-            content: '';
-            position: absolute;
-            inset: -3px;
-            border-radius: 50%;
-            border: 2px solid #22c55e;
-            opacity: 0.5;
-            animation: dot-pulse 2s ease-out infinite;
-        }
-        @keyframes dot-pulse {
-            0% { transform: scale(1); opacity: 0.5; }
-            100% { transform: scale(2.2); opacity: 0; }
-        }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
 
-        /* ─── Hero ─── */
-        .hero {
-            padding: 4rem 0;
-            position: relative;
-            min-height: 90vh;
-            display: flex;
-            align-items: center;
-        }
-        .hero__inner {
-            display: grid;
-            grid-template-columns: 1.4fr 1fr;
-            gap: 3rem;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-            max-width: 1300px;
-            margin: 0 auto;
-        }
-        .hero__content {
-            max-width: 100%;
-        }
-        .hero__avatar--large {
-            width: 100%;
-            max-width: 520px;
-            height: auto;
-            aspect-ratio: 4 / 5;
-            border-radius: 18px;
-            position: relative;
-            opacity: 0;
-            animation: fadeInRight 1s ease 0.3s forwards;
-            overflow: hidden;
-            justify-self: center;
-        }
-        .hero__avatar--large::before {
-            content: '';
-            position: absolute;
-            inset: -3px;
-            border-radius: 16px;
-            padding: 3px;
-            background: linear-gradient(135deg, var(--accent-blue), var(--crimson), var(--accent-blue));
-            background-size: 200% 200%;
-            animation: gradient-shift 4s ease infinite;
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            z-index: 2;
-            pointer-events: none;
-        }
-        .hero__avatar--large img {
-            width: 100%;
-            height: 100%;
-            border-radius: 13px;
-            object-fit: cover;
-        }
-        .hero__avatar--large .hero__avatar-glow {
-            position: absolute;
-            inset: -30px;
-            border-radius: 30px;
-            background: radial-gradient(ellipse at center, rgba(220, 38, 38, 0.35), rgba(59, 130, 246, 0.2) 60%, transparent 75%);
-            filter: blur(40px);
-            z-index: -1;
-            animation: avatar-glow 4s ease-in-out infinite alternate;
-        }
-        @keyframes fadeInRight {
-            from { opacity: 0; transform: translateX(50px); }
-            to { opacity: 1; transform: translateX(0); }
-        }
-        @keyframes avatar-glow {
-            from { opacity: 0.6; transform: scale(1); }
-            to { opacity: 1; transform: scale(1.12); }
-        }
-        .hero__eyebrow {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.8125rem;
-            color: var(--glow-blue);
-            letter-spacing: 0.08em;
-            margin-bottom: 1.5rem;
-            text-transform: uppercase;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.6rem;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease 0.1s forwards;
-        }
-        .hero__eyebrow::before {
-            content: '';
-            width: 24px;
-            height: 1px;
-            background: linear-gradient(90deg, var(--accent-blue), transparent);
-        }
-        .hero__name {
-            font-size: clamp(3rem, 8vw, 5.5rem);
-            font-weight: 800;
-            letter-spacing: -0.04em;
-            line-height: 1;
-            margin-bottom: 1.25rem;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease 0.2s forwards;
-        }
-        .hero__name-gradient {
-            background: linear-gradient(135deg, #ffffff 0%, var(--glow-blue) 40%, var(--bright-red) 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            background-size: 200% 200%;
-            animation: gradient-shift 6s ease infinite;
-        }
-        @keyframes gradient-shift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-        }
-        .hero__role {
-            font-size: clamp(1.125rem, 2.5vw, 1.5rem);
-            font-weight: 500;
-            color: var(--text-soft);
-            letter-spacing: -0.01em;
-            max-width: 680px;
-            margin-bottom: 1.75rem;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease 0.3s forwards;
-        }
-        .hero__role strong {
-            color: var(--text);
-            font-weight: 600;
-        }
-        .hero__summary {
-            font-size: 1.0625rem;
-            color: var(--text-soft);
-            max-width: 680px;
-            line-height: 1.75;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease 0.4s forwards;
-        }
-        .hero__cta {
-            display: flex;
-            gap: 0.75rem;
-            margin-top: 2rem;
-            flex-wrap: wrap;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease 0.5s forwards;
-        }
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.75rem 1.5rem;
-            border-radius: 8px;
-            font-size: 0.875rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            cursor: pointer;
-            border: none;
-        }
-        .btn--primary {
-            background: linear-gradient(135deg, var(--accent-blue), var(--mid-blue));
-            color: white;
-            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
-        }
-        .btn--primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 25px rgba(59, 130, 246, 0.5);
-        }
-        .btn--ghost {
-            background: transparent;
-            color: var(--text);
-            border: 1px solid var(--border);
-        }
-        .btn--ghost:hover {
-            border-color: var(--glow-red);
-            color: var(--glow-red);
-            box-shadow: 0 0 20px rgba(220, 38, 38, 0.15);
-        }
-        .hero__meta {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.5rem 2.5rem;
-            margin-top: 3.5rem;
-            padding-top: 2rem;
-            border-top: 1px solid var(--border);
-            font-size: 0.8125rem;
-            color: var(--text-muted);
-            font-family: 'JetBrains Mono', monospace;
-            opacity: 0;
-            animation: fadeInUp 0.8s ease 0.6s forwards;
-        }
-        .hero__meta a {
-            transition: all 0.2s ease;
-            position: relative;
-        }
-        .hero__meta a:hover {
-            color: var(--glow-blue);
-        }
-        .hero__meta-label {
-            display: block;
-            font-size: 0.6875rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-muted);
-            margin-bottom: 0.3rem;
-            font-family: 'Inter', sans-serif;
-            font-weight: 500;
-        }
+    /* Subtle ambient studio backdrop */
+    .ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(640px circle at 12% 8%, rgba(251, 113, 133, 0.11), transparent 60%),
+        radial-gradient(680px circle at 88% 18%, rgba(245, 158, 11, 0.08), transparent 60%),
+        radial-gradient(760px circle at 50% 88%, rgba(56, 189, 248, 0.09), transparent 62%);
+    }
+    .grid-lines {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black 25%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 20%, black 25%, transparent 80%);
+    }
 
-        @keyframes fadeInUp {
-            from { opacity: 0; transform: translateY(24px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
 
-        /* ─── Section ─── */
-        .section {
-            padding: 5rem 0;
-            position: relative;
-        }
-        .section__head {
-            display: flex;
-            align-items: baseline;
-            gap: 1rem;
-            margin-bottom: 3rem;
-        }
-        .section__num {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            color: var(--accent-blue);
-            font-weight: 500;
-            min-width: 32px;
-        }
-        .section__title {
-            font-size: 1.75rem;
-            font-weight: 700;
-            letter-spacing: -0.03em;
-            background: linear-gradient(135deg, var(--text), var(--glow-blue));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-        .section__divider {
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, var(--border), transparent);
-            margin-left: 1rem;
-        }
+    /* Navigation */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 9, 15, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav__inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+    .brand__dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: linear-gradient(135deg, var(--sakura), var(--gold));
+      box-shadow: 0 0 14px rgba(251, 113, 133, 0.65);
+    }
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+    .nav__links a { transition: color 0.18s ease; }
+    .nav__links a:hover { color: var(--text); }
 
-        /* ─── Reveal animation ─── */
-        .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.8s ease, transform 0.8s ease;
-        }
-        .reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
+    .nav__actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-soft);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .pill-link:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .pill-link--accent {
+      border-color: rgba(251, 113, 133, 0.35);
+      color: #fecdd3;
+      background: rgba(251, 113, 133, 0.08);
+    }
+    .pill-link--accent:hover {
+      border-color: rgba(251, 113, 133, 0.65);
+      background: rgba(251, 113, 133, 0.16);
+      color: #fff;
+    }
 
-        /* ─── Experience ─── */
-        .exp-item {
-            display: grid;
-            grid-template-columns: 160px 1fr;
-            gap: 1.5rem;
-            margin-bottom: 3rem;
-            position: relative;
-        }
-        .exp-item:last-child { margin-bottom: 0; }
-        .exp-item__date {
-            font-size: 0.8125rem;
-            color: var(--glow-red);
-            font-family: 'JetBrains Mono', monospace;
-            padding-top: 0.15rem;
-            font-weight: 500;
-        }
-        .exp-item__role {
-            font-size: 1.125rem;
-            font-weight: 600;
-            color: var(--text);
-            letter-spacing: -0.02em;
-            margin-bottom: 0.25rem;
-        }
-        .exp-item__company {
-            font-size: 0.875rem;
-            color: var(--glow-blue);
-            margin-bottom: 0.75rem;
-            font-weight: 500;
-        }
-        .exp-item__desc {
-            font-size: 0.9375rem;
-            color: var(--text-soft);
-            line-height: 1.7;
-            margin-bottom: 0.75rem;
-        }
-        .exp-item__bullets {
-            margin-top: 0.75rem;
-        }
-        .exp-item__bullets li {
-            position: relative;
-            padding-left: 1.25rem;
-            font-size: 0.875rem;
-            color: var(--text-soft);
-            line-height: 1.7;
-            margin-bottom: 0.4rem;
-        }
-        .exp-item__bullets li::before {
-            content: '▸';
-            position: absolute;
-            left: 0;
-            top: 0.05em;
-            color: var(--accent-blue);
-            font-size: 0.75rem;
-        }
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+    }
+    .hero__grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(52, 211, 153, 0.09);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #6ee7b7;
+      margin-bottom: 20px;
+    }
+    .eyebrow__pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+    .hero__title {
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 4.8vw, 3.7rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero__title span {
+      background: linear-gradient(120deg, #fff5e6 10%, #fda4af 55%, #fbbf24 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero__lead {
+      font-size: 1.0625rem;
+      color: var(--text-soft);
+      max-width: 580px;
+      margin-bottom: 28px;
+    }
+    .hero__lead strong { color: var(--text); font-weight: 600; }
 
-        /* ─── Projects ─── */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 1.5rem;
-        }
-        .project {
-            position: relative;
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 1.75rem;
-            background: var(--bg-card);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            overflow: hidden;
-        }
-        .project::before {
-            content: '';
-            position: absolute;
-            inset: -1px;
-            border-radius: 14px;
-            padding: 1px;
-            background: linear-gradient(135deg, var(--accent-blue), var(--crimson));
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            pointer-events: none;
-        }
-        .project:hover {
-            transform: translateY(-6px);
-            border-color: transparent;
-            box-shadow:
-                0 20px 40px -10px rgba(0, 0, 0, 0.4),
-                0 0 40px rgba(59, 130, 246, 0.15),
-                inset 0 1px 0 rgba(255, 255, 255, 0.05);
-        }
-        .project:hover::before {
-            opacity: 1;
-        }
-        .project__glow {
-            position: absolute;
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            filter: blur(60px);
-            opacity: 0;
-            transition: opacity 0.5s ease;
-            pointer-events: none;
-        }
-        .project:hover .project__glow {
-            opacity: 0.25;
-        }
-        .project__header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 1rem;
-            margin-bottom: 1rem;
-            position: relative;
-        }
-        .project__name {
-            font-size: 1.25rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            color: var(--text);
-        }
-        .project__tag {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.6875rem;
-            padding: 0.25rem 0.6rem;
-            border-radius: 6px;
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(220, 38, 38, 0.15));
-            color: var(--glow-blue);
-            font-weight: 500;
-            letter-spacing: 0.02em;
-            border: 1px solid rgba(59, 130, 246, 0.2);
-            display: inline-block;
-            margin-top: 0.4rem;
-        }
-        .project__link {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            font-family: 'JetBrains Mono', monospace;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            flex-shrink: 0;
-            transition: all 0.2s ease;
-            position: relative;
-        }
-        .project:hover .project__link {
-            color: var(--glow-blue);
-        }
-        .project__desc {
-            font-size: 0.9375rem;
-            color: var(--text-soft);
-            line-height: 1.7;
-            margin-bottom: 1.25rem;
-            position: relative;
-        }
-        .project__features {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 0.5rem;
-            margin-bottom: 1.25rem;
-        }
-        .project__feature {
-            font-size: 0.8125rem;
-            color: var(--text-soft);
-            padding-left: 1.1rem;
-            position: relative;
-        }
-        .project__feature::before {
-            content: '→';
-            position: absolute;
-            left: 0;
-            color: var(--accent-blue);
-            font-size: 0.75rem;
-            line-height: 1.7;
-        }
-        .project__stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.35rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border);
-            position: relative;
-        }
-        .project__stack span {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.6875rem;
-            padding: 0.25rem 0.6rem;
-            border-radius: 5px;
-            background: rgba(30, 41, 59, 0.6);
-            color: var(--text-soft);
-            border: 1px solid var(--border);
-            transition: all 0.2s ease;
-        }
-        .project:hover .project__stack span {
-            border-color: rgba(59, 130, 246, 0.25);
-            background: rgba(30, 41, 59, 0.8);
-        }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.18s ease, border-color 0.18s ease;
+      cursor: pointer;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn--primary {
+      background: linear-gradient(135deg, #f43f5e, #e11d48 55%, #d97706);
+      color: #fff;
+      box-shadow: 0 10px 28px -8px rgba(244, 63, 94, 0.55);
+    }
+    .btn--primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px -6px rgba(244, 63, 94, 0.7);
+    }
+    .btn--gold {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #1c0f04;
+      box-shadow: 0 10px 26px -8px rgba(245, 158, 11, 0.5);
+    }
+    .btn--gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px -6px rgba(245, 158, 11, 0.65);
+    }
+    .btn--ghost {
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+    }
+    .btn--ghost:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.3);
+      transform: translateY(-1px);
+    }
+    .btn--disabled {
+      border: 1px dashed rgba(56, 189, 248, 0.38);
+      background: rgba(56, 189, 248, 0.06);
+      color: #7dd3fc;
+      cursor: default;
+    }
 
-        /* ─── Stats bar ─── */
-        .stats {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 1rem;
-            margin-bottom: 3rem;
-        }
-        .stat {
-            padding: 1.25rem;
-            border-radius: 10px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            text-align: center;
-            transition: all 0.3s ease;
-        }
-        .stat:hover {
-            border-color: var(--border-hover);
-            transform: translateY(-2px);
-        }
-        .stat__num {
-            font-size: 2rem;
-            font-weight: 800;
-            background: linear-gradient(135deg, var(--glow-blue), var(--glow-red));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            line-height: 1.1;
-            margin-bottom: 0.25rem;
-        }
-        .stat__label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-        }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .metric__val {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .metric__lbl {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
 
-        /* ─── Education ─── */
-        .edu-item {
-            margin-bottom: 2rem;
-            padding: 1.5rem;
-            border-radius: 10px;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            transition: all 0.3s ease;
-        }
-        .edu-item:hover {
-            border-color: rgba(220, 38, 38, 0.3);
-            transform: translateX(4px);
-        }
-        .edu-item:last-child { margin-bottom: 0; }
-        .edu-item__row {
-            display: grid;
-            grid-template-columns: 140px 1fr;
-            gap: 1.5rem;
-            align-items: start;
-        }
-        .edu-item__date {
-            font-size: 0.8125rem;
-            color: var(--glow-red);
-            font-family: 'JetBrains Mono', monospace;
-            padding-top: 0.15rem;
-            font-weight: 500;
-        }
-        .edu-item__degree {
-            font-size: 1.0625rem;
-            font-weight: 600;
-            color: var(--text);
-            letter-spacing: -0.01em;
-        }
-        .edu-item__school {
-            font-size: 0.875rem;
-            color: var(--text-soft);
-            margin-top: 0.2rem;
-        }
-        .edu-item__gpa {
-            font-size: 0.8125rem;
-            color: var(--glow-blue);
-            font-family: 'JetBrains Mono', monospace;
-            margin-top: 0.5rem;
-            font-weight: 500;
-        }
+    /* Profile side card */
+    .profile-card {
+      position: relative;
+      padding: 20px;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+    .profile-card__photo {
+      width: 148px;
+      height: 148px;
+      border-radius: 20px;
+      object-fit: cover;
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.8);
+    }
+    .profile-card__name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .profile-card__role {
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      margin-top: -8px;
+    }
+    .profile-card__meta {
+      width: 100%;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .profile-card__meta a { color: var(--text-soft); transition: color 0.18s; }
+    .profile-card__meta a:hover { color: var(--ice); }
 
-        /* ─── Skills ─── */
-        .skills-group {
-            margin-bottom: 2rem;
-        }
-        .skills-group:last-child { margin-bottom: 0; }
-        .skills-group__label {
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--text-muted);
-            font-weight: 600;
-            margin-bottom: 0.75rem;
-        }
-        .skills-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-        }
-        .skills-tags span {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            padding: 0.4rem 0.8rem;
-            border-radius: 6px;
-            background: var(--bg-card);
-            color: var(--text-soft);
-            border: 1px solid var(--border);
-            transition: all 0.25s ease;
-            cursor: default;
-        }
-        .skills-tags span:hover {
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(220, 38, 38, 0.1));
-            color: var(--text);
-            border-color: var(--accent-blue);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
-        }
+    /* Sections */
+    .section { padding: 56px 0; }
+    .section__head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+    .section__eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .section__title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+    .section__sub {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+      max-width: 460px;
+    }
 
-        /* ─── Contact CTA card ─── */
-        .contact-card {
-            padding: 2.5rem;
-            border-radius: 16px;
-            background:
-                radial-gradient(ellipse at top left, rgba(59, 130, 246, 0.15), transparent 50%),
-                radial-gradient(ellipse at bottom right, rgba(220, 38, 38, 0.15), transparent 50%),
-                var(--bg-card);
-            border: 1px solid var(--border);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            position: relative;
-            overflow: hidden;
-        }
-        .contact-card::before {
-            content: '';
-            position: absolute;
-            inset: -1px;
-            border-radius: 16px;
-            padding: 1px;
-            background: linear-gradient(135deg, var(--accent-blue), var(--crimson));
-            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-            -webkit-mask-composite: xor;
-            mask-composite: exclude;
-            opacity: 0.6;
-            pointer-events: none;
-        }
-        .contact-card__text {
-            font-size: 0.9375rem;
-            color: var(--text-soft);
-            max-width: 560px;
-            margin-bottom: 2rem;
-            line-height: 1.7;
-        }
-        .contact-card__text strong {
-            color: var(--text);
-        }
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 1.25rem;
-        }
-        .contact-item {
-            display: flex;
-            flex-direction: column;
-            gap: 0.25rem;
-        }
-        .contact-item__label {
-            font-size: 0.6875rem;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-        .contact-item__value {
-            font-size: 0.9375rem;
-            color: var(--text);
-            transition: color 0.2s ease;
-        }
-        .contact-item__value:hover { color: var(--glow-blue); }
+    /* Games Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
 
-        /* ─── Footer ─── */
-        .footer {
-            padding: 3rem 0 4rem;
-            text-align: center;
-            border-top: 1px solid var(--border);
-            margin-top: 3rem;
-        }
-        .footer__text {
-            font-size: 0.8125rem;
-            color: var(--text-muted);
-            font-family: 'JetBrains Mono', monospace;
-        }
-        .footer__heart {
-            color: var(--crimson);
-            display: inline-block;
-            animation: heartbeat 1.5s ease-in-out infinite;
-        }
-        @keyframes heartbeat {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.2); }
-        }
+    .game-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: var(--radius-lg);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .game-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.85);
+    }
 
-        /* ─── Responsive ─── */
-        @media (max-width: 768px) {
-            .stats {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-        @media (max-width: 640px) {
-            .container { padding: 0 1.25rem; }
-            .hero .container { padding: 0 1.25rem; }
-            .nav__links { display: none; }
-            .hero { padding: 3rem 0; min-height: auto; }
-            .section { padding: 3.5rem 0; }
-            .exp-item,
-            .edu-item__row {
-                grid-template-columns: 1fr;
-                gap: 0.4rem;
-            }
-            .exp-item__date,
-            .edu-item__date {
-                order: -1;
-                font-size: 0.75rem;
-            }
-            .project { padding: 1.5rem; }
-            .project__header { flex-direction: column; gap: 0.5rem; }
-            .projects-grid { grid-template-columns: 1fr; }
-            .contact-card { padding: 1.75rem; }
-            .stats { grid-template-columns: repeat(2, 1fr); }
-        }
+    /* Staged portrait-phone media showcase so 9:16 mobile art never crops awkwardly */
+    .game-stage {
+      position: relative;
+      height: 310px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 22px 18px;
+      border-bottom: 1px solid var(--border);
+      background: #0b0e17;
+    }
+    .game-stage__bg {
+      position: absolute;
+      inset: -16px;
+      width: calc(100% + 32px);
+      height: calc(100% + 32px);
+      object-fit: cover;
+      filter: blur(22px) brightness(0.45) saturate(1.25);
+      transform: scale(1.06);
+      pointer-events: none;
+    }
+    .game-stage__vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 9, 15, 0.15) 0%, rgba(7, 9, 15, 0.62) 100%);
+      pointer-events: none;
+    }
+    .phone-frame {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 18px 36px -10px rgba(0, 0, 0, 0.85);
+      background: #0d101b;
+      transition: transform 0.28s ease;
+    }
+    .phone-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .phone-frame--primary { transform: rotate(-2deg) translateY(-2px); }
+    .phone-frame--secondary { transform: rotate(2.5deg) translateY(6px); }
+    .game-card:hover .phone-frame--primary { transform: rotate(-0.8deg) translateY(-6px); }
+    .game-card:hover .phone-frame--secondary { transform: rotate(1deg) translateY(2px); }
 
-        /* ─── Reduced motion ─── */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-            .reveal {
-                opacity: 1;
-                transform: none;
-            }
-        }
-    </style>
+    .status-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .status-badge--live {
+      background: rgba(6, 78, 59, 0.78);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #a7f3d0;
+    }
+    .status-badge--dev {
+      background: rgba(12, 74, 110, 0.78);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .game-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .game-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+    .game-title {
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .game-desc {
+      font-size: 0.92rem;
+      color: var(--text-soft);
+      margin-bottom: 16px;
+    }
+    .game-highlights {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      margin-bottom: 18px;
+      font-size: 0.855rem;
+      color: #cbd5e1;
+    }
+    .game-highlights li {
+      position: relative;
+      padding-left: 16px;
+    }
+    .game-highlights li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent, var(--sakura));
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border);
+      color: var(--text-soft);
+    }
+
+    .game-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .game-actions .btn {
+      flex: 1;
+      min-width: 150px;
+      padding: 10px 14px;
+      font-size: 0.86rem;
+      white-space: nowrap;
+    }
+
+    /* Polar Dawn Full-Width Spotlight Card */
+    .game-card--wide {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      border-color: rgba(56, 189, 248, 0.22);
+    }
+    .game-card--wide:hover {
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+    .polar-stage {
+      position: relative;
+      min-height: 320px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+      border-right: 1px solid var(--border);
+      background:
+        radial-gradient(ellipse 95% 65% at 72% 14%, rgba(56, 189, 248, 0.22), transparent 62%),
+        radial-gradient(ellipse 80% 55% at 24% 26%, rgba(16, 185, 129, 0.16), transparent 60%),
+        radial-gradient(ellipse 90% 45% at 50% 95%, rgba(244, 63, 94, 0.16), transparent 65%),
+        linear-gradient(180deg, #060b16 0%, #091322 52%, #0d1624 100%);
+    }
+    .polar-stage__svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+    .polar-hud {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(5, 11, 20, 0.72);
+      border: 1px solid rgba(125, 211, 252, 0.22);
+      backdrop-filter: blur(8px);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: #93c5fd;
+    }
+    .polar-hud strong {
+      display: block;
+      font-size: 0.82rem;
+      color: #e0f2fe;
+      letter-spacing: 0.04em;
+    }
+
+    /* Craft Pillars */
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .pillar {
+      padding: 24px;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+    }
+    .pillar__num {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .pillar__title {
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .pillar__desc {
+      font-size: 0.89rem;
+      color: var(--text-soft);
+    }
+
+    /* Contact Card */
+    .contact-box {
+      padding: 36px;
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(ellipse 65% 80% at 0% 0%, rgba(251, 113, 133, 0.12), transparent 60%),
+        radial-gradient(ellipse 60% 80% at 100% 100%, rgba(56, 189, 248, 0.12), transparent 60%),
+        var(--bg-card);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      grid-template-columns: 0.95fr 1.25fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .contact-box h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.8vw, 2rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .contact-box p {
+      color: var(--text-soft);
+      font-size: 0.94rem;
+    }
+    .contact-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .contact-tile {
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(7, 9, 15, 0.58);
+      border: 1px solid var(--border);
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .contact-tile:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .contact-tile__k {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+    .contact-tile__v {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 32px 0 44px;
+      border-top: 1px solid var(--border);
+      margin-top: 28px;
+    }
+    .footer__inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .footer__links {
+      display: flex;
+      gap: 18px;
+    }
+    .footer__links a:hover { color: var(--text); }
+
+    /* Responsive */
+    @media (max-width: 920px) {
+      .hero__grid { grid-template-columns: 1fr; }
+      .profile-card { flex-direction: row; text-align: left; align-items: center; }
+      .profile-card__photo { width: 104px; height: 104px; flex: none; }
+      .profile-card__meta { border-top: none; padding-top: 4px; }
+      .games-grid { grid-template-columns: 1fr; }
+      .game-card--wide { grid-template-columns: 1fr; }
+      .polar-stage { border-right: none; border-bottom: 1px solid var(--border); min-height: 240px; }
+      .pillars { grid-template-columns: 1fr; }
+      .contact-box { grid-template-columns: 1fr; padding: 26px; }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 0 16px; }
+      .nav__links { display: none; }
+      .hero { padding: 44px 0 36px; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .profile-card { flex-direction: column; text-align: center; }
+      .game-stage { height: 265px; gap: 12px; }
+      .contact-links { grid-template-columns: 1fr; }
+      .pill-link--hide-sm { display: none; }
+    }
+  </style>
 </head>
 <body>
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="grid-lines" aria-hidden="true"></div>
 
-<!-- Animated background -->
-<div class="bg-grid" aria-hidden="true"></div>
-<div class="bg-orb bg-orb--blue" aria-hidden="true"></div>
-<div class="bg-orb bg-orb--red" aria-hidden="true"></div>
-<div class="bg-orb bg-orb--purple" aria-hidden="true"></div>
-
-<nav class="nav">
+  <header class="nav">
     <div class="container nav__inner">
-        <span class="nav__name">Danil&nbsp;Lobanov</span>
-        <div class="nav__links">
-            <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
-            <a href="#education">Education</a>
-            <a href="#skills">Skills</a>
-            <a href="#contact">Contact</a>
-        </div>
-        <span class="nav__status">
-            <span class="nav__dot" aria-hidden="true"></span>
-            Available
-        </span>
+      <a href="#top" class="brand">
+        <span class="brand__dot" aria-hidden="true"></span>
+        <span>Danil Lobanov</span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#games">Games</a>
+        <a href="#approach">Approach</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav__actions">
+        <a href="./cv/" class="pill-link pill-link--hide-sm">Engineering CV</a>
+        <a href="./Danil_Lobanov_Resume.pdf" class="pill-link pill-link--accent" target="_blank" rel="noopener noreferrer">
+          Resume PDF ↗
+        </a>
+      </div>
     </div>
-</nav>
+  </header>
 
-<main>
+  <main id="top">
     <!-- HERO -->
-    <section class="hero" id="top">
-        <div class="container">
-            <div class="hero__inner">
-                <div class="hero__content">
-                    <p class="hero__eyebrow">Scientific Software Engineer</p>
-                    <h1 class="hero__name">
-                        <span class="hero__name-gradient">Danil Lobanov</span>
-                    </h1>
-                    <p class="hero__role">
-                        Building <strong>instrument-connected</strong>, <strong>data-integrity-focused</strong> systems — lab software, IoT, and AI-integrated platforms.
-                    </p>
-                    <p class="hero__summary">
-                        Software engineer with a scientific foundation (M.Sc. Software Engineering, B.Sc. Agronomy)
-                        and 5+ years shipping production .NET systems. From edge-to-cloud IoT telemetry platforms
-                        with device authentication and MQTT ingestion, to AI/LLM-integrated applications with
-                        secure handling of sensitive records — the same plumbing that drives modern laboratory
-                        instrument software.
-                    </p>
-                    <div class="hero__cta">
-                        <a href="#projects" class="btn btn--primary">
-                            <span>View Projects</span>
-                            <span>→</span>
-                        </a>
-                        <a href="#contact" class="btn btn--ghost">
-                            <span>Get in Touch</span>
-                        </a>
-                    </div>
-                    <div class="hero__meta">
-                        <div>
-                            <span class="hero__meta-label">Location</span>
-                            Guangzhou / Shanghai, China
-                        </div>
-                        <div>
-                            <span class="hero__meta-label">Email</span>
-                            <a href="mailto:danil.lobanov@outlook.com">danil.lobanov@outlook.com</a>
-                        </div>
-                        <div>
-                            <span class="hero__meta-label">GitHub</span>
-                            <a href="https://github.com/ddenvy" target="_blank" rel="noopener noreferrer">github.com/ddenvy</a>
-                        </div>
-                        <div>
-                            <span class="hero__meta-label">LinkedIn</span>
-                            <a href="https://linkedin.com/in/envydany" target="_blank" rel="noopener noreferrer">linkedin.com/in/envydany</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="hero__avatar--large">
-                    <div class="hero__avatar-glow" aria-hidden="true"></div>
-                    <img src="profile.jpg" alt="Danil Lobanov" loading="eager">
-                </div>
+    <section class="hero">
+      <div class="container">
+        <div class="hero__grid">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow__pulse" aria-hidden="true"></span>
+              Indie Game Developer · China
             </div>
+            <h1 class="hero__title">
+              Building <span>tactile games</span> for mobile, web &amp; PC.
+            </h1>
+            <p class="hero__lead">
+              I design, engineer, and ship complete games from scratch — from subpackaged
+              <strong>3D &amp; 2D WeChat Mini Games</strong> with instant browser demos to
+              <strong>Unity 6</strong> atmospheric PC survival horror, backed by 5+ years of
+              production C# / .NET systems engineering.
+            </p>
+            <div class="cta-row">
+              <a href="#games" class="btn btn--primary">Play Live Demos ↓</a>
+              <a href="#contact" class="btn btn--ghost">Collaborate / Publish</a>
+            </div>
+            <div class="metrics">
+              <div>
+                <div class="metric__val">2 Live</div>
+                <div class="metric__lbl">Playable Demos</div>
+              </div>
+              <div>
+                <div class="metric__val">Unity 6</div>
+                <div class="metric__lbl">PC Title in Dev</div>
+              </div>
+              <div>
+                <div class="metric__val">WeChat</div>
+                <div class="metric__lbl">Mini Game Ready</div>
+              </div>
+              <div>
+                <div class="metric__val">5+ Yrs</div>
+                <div class="metric__lbl">C# / .NET Systems</div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="profile-card">
+            <img src="./profile.jpg" alt="Danil Lobanov" class="profile-card__photo" loading="eager" />
+            <div>
+              <div class="profile-card__name">Danil Lobanov</div>
+              <div class="profile-card__role">Game Developer &amp; Systems Engineer</div>
+            </div>
+            <div class="profile-card__meta">
+              <span>Guangzhou / Shanghai, China</span>
+              <a href="mailto:danil.lobanov@outlook.com">danil.lobanov@outlook.com</a>
+              <a href="https://github.com/ddenvy" target="_blank" rel="noopener noreferrer">github.com/ddenvy ↗</a>
+              <a href="./cv/">View Software Engineering CV →</a>
+            </div>
+          </aside>
         </div>
+      </div>
     </section>
 
-    <!-- STATS -->
-    <section class="section" style="padding: 0 0 4rem;">
-        <div class="container">
-            <div class="stats reveal">
-                <div class="stat">
-                    <div class="stat__num">5+</div>
-                    <div class="stat__label">Years Experience</div>
-                </div>
-                <div class="stat">
-                    <div class="stat__num">10+</div>
-                    <div class="stat__label">Microservices</div>
-                </div>
-                <div class="stat">
-                    <div class="stat__num">50+</div>
-                    <div class="stat__label">REST Endpoints</div>
-                </div>
-                <div class="stat">
-                    <div class="stat__num">3</div>
-                    <div class="stat__label">Languages</div>
-                </div>
-            </div>
+    <!-- GAMES SHOWCASE -->
+    <section class="section" id="games">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="section__eyebrow">01 / Selected Titles</div>
+            <h2 class="section__title">Games &amp; Playable Demos</h2>
+          </div>
+          <p class="section__sub">
+            Launch both mobile/web titles directly in your browser — no install required.
+          </p>
         </div>
-    </section>
 
-    <!-- EXPERIENCE -->
-    <section class="section" id="experience">
-        <div class="container">
-            <div class="section__head reveal">
-                <span class="section__num">01</span>
-                <h2 class="section__title">Experience</h2>
-                <div class="section__divider"></div>
+        <div class="games-grid">
+          <!-- GAME 1: SAKURA BLADE SQUAD -->
+          <article class="game-card" style="--accent: var(--sakura);">
+            <div class="game-stage">
+              <img src="./images/games/sakura-cover.jpg" alt="" class="game-stage__bg" aria-hidden="true" />
+              <div class="game-stage__vignette" aria-hidden="true"></div>
+              <span class="status-badge status-badge--live">
+                <span class="status-dot" aria-hidden="true"></span>
+                Playable Demo
+              </span>
+              <div class="phone-frame phone-frame--primary">
+                <img src="./images/games/sakura-cover.jpg" alt="Sakura Blade Squad key art" loading="eager" />
+              </div>
+              <div class="phone-frame phone-frame--secondary">
+                <img src="./images/games/sakura-gameplay.jpg" alt="Sakura Blade Squad 3D gameplay" loading="eager" />
+              </div>
             </div>
 
-            <article class="exp-item reveal">
-                <div class="exp-item__date">Dec 2025 – present</div>
+            <div class="game-body">
+              <div class="game-meta">
+                <span>3D Anime Action Runner</span>
+                <span>WebGL · WeChat Mini Game</span>
+              </div>
+              <h3 class="game-title">Sakura Blade Squad</h3>
+              <p class="game-desc">
+                High-tempo 3D anime horde runner built in Three.js with painted shrine stages,
+                three distinct heroines, and three-phase dodge-and-counter boss duels.
+              </p>
+              <ul class="game-highlights">
+                <li>10 handcrafted biomes, 50 stage-specific anime monsters &amp; 10 unique bosses</li>
+                <li>3-phase boss battles with ground telegraphs, parry windows &amp; auto-counters</li>
+                <li>Separate Tencent-compliant WeChat Mini Game build (2.68 MB main, zero DOM)</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Three.js</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">WebGL</span>
+                <span class="tag">Canvas 2D UI</span>
+                <span class="tag">WeChat SDK</span>
+              </div>
+              <div class="game-actions">
+                <a
+                  href="https://ddenvy.github.io/sakura-blade-squad/"
+                  class="btn btn--primary"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Play Live Demo ↗
+                </a>
+                <a
+                  href="https://github.com/ddenvy/sakura-blade-squad"
+                  class="btn btn--ghost"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- GAME 2: STEAL THE GOLDEN EGG -->
+          <article class="game-card" style="--accent: var(--gold);">
+            <div class="game-stage">
+              <img src="./images/games/golden-egg-cover.jpg" alt="" class="game-stage__bg" aria-hidden="true" />
+              <div class="game-stage__vignette" aria-hidden="true"></div>
+              <span class="status-badge status-badge--live">
+                <span class="status-dot" aria-hidden="true"></span>
+                Playable Demo
+              </span>
+              <div class="phone-frame phone-frame--primary">
+                <img src="./images/games/golden-egg-cover.jpg" alt="Steal the Golden Egg key art" loading="eager" />
+              </div>
+              <div class="phone-frame phone-frame--secondary">
+                <img src="./images/games/golden-egg-map.jpg" alt="Steal the Golden Egg courtyard map" loading="eager" />
+              </div>
+            </div>
+
+            <div class="game-body">
+              <div class="game-meta">
+                <span>2D Stealth-Action Arcade</span>
+                <span>WeChat Mini Game · Web H5</span>
+              </div>
+              <h3 class="game-title">Steal the Golden Egg</h3>
+              <p class="game-desc">
+                Snappy top-down heist arcade designed natively for WeChat Mini Games — outsmart
+                patrolling guards, dive into stealth ponds, and haul golden eggs back to safety.
+              </p>
+              <ul class="game-highlights">
+                <li>Zero-friction hybrid controls: tap-to-run seamlessly morphs into a floating stick</li>
+                <li>Expressive game feel: hitstop, ragdoll knockback, guard rage states &amp; comic VO</li>
+                <li>Full D1/D7 retention loop: 7-day sign-in, daily quests, codex &amp; pure IAA flow</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Canvas 2D</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">WeChat Mini Game</span>
+                <span class="tag">Pure IAA</span>
+                <span class="tag">FFmpeg Audio</span>
+              </div>
+              <div class="game-actions">
+                <a
+                  href="https://ddenvy.github.io/steal-golden-egg-demo/"
+                  class="btn btn--gold"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Play Live Demo ↗
+                </a>
+                <a
+                  href="https://github.com/ddenvy/steal-golden-egg-demo"
+                  class="btn btn--ghost"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- GAME 3: POLAR DAWN (UPCOMING — ready to drop in images/games/polar-dawn.jpg + Steam/Demo URL) -->
+          <article class="game-card game-card--wide" style="--accent: var(--ice);">
+            <div class="polar-stage">
+              <span class="status-badge status-badge--dev">
+                <span class="status-dot" aria-hidden="true"></span>
+                In Development · Coming Soon
+              </span>
+
+              <!-- Atmospheric Arctic Station Radar / Aurora Teaser Visual -->
+              <svg class="polar-stage__svg" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                  <linearGradient id="aurora1" x1="0%" y1="0%" x2="100%" y2="40%">
+                    <stop offset="0%" stop-color="#34d399" stop-opacity="0" />
+                    <stop offset="35%" stop-color="#34d399" stop-opacity="0.34" />
+                    <stop offset="70%" stop-color="#38bdf8" stop-opacity="0.28" />
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+                  </linearGradient>
+                  <linearGradient id="snowRidge" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#17253a" />
+                    <stop offset="100%" stop-color="#070c16" />
+                  </linearGradient>
+                </defs>
+                <!-- Faint stars -->
+                <g fill="#e0f2fe" opacity="0.55">
+                  <circle cx="74" cy="52" r="1.1" /><circle cx="142" cy="34" r="1.4" />
+                  <circle cx="218" cy="70" r="1" /><circle cx="310" cy="42" r="1.3" />
+                  <circle cx="430" cy="30" r="1.2" /><circle cx="520" cy="64" r="1.5" />
+                  <circle cx="478" cy="96" r="1" /><circle cx="265" cy="94" r="1" />
+                </g>
+                <!-- Aurora curtains -->
+                <path d="M-20 120 Q150 30 310 105 T620 75 L620 175 Q440 130 270 165 T-20 185 Z" fill="url(#aurora1)" />
+                <!-- Radar sweep rings -->
+                <g stroke="rgba(125, 211, 252, 0.16)" fill="none" stroke-width="1">
+                  <circle cx="445" cy="145" r="46" />
+                  <circle cx="445" cy="145" r="82" stroke-dasharray="4 6" />
+                  <circle cx="445" cy="145" r="118" stroke-dasharray="2 8" />
+                  <line x1="445" y1="22" x2="445" y2="268" />
+                  <line x1="322" y1="145" x2="568" y2="145" />
+                </g>
+                <circle cx="484" cy="122" r="3.5" fill="#fb7185" />
+                <!-- Arctic ridge & Soviet polar station silhouette -->
+                <path d="M0 248 L88 212 L175 232 L255 198 L355 228 L455 204 L600 236 L600 360 L0 360 Z" fill="url(#snowRidge)" />
+                <!-- Radio mast & dome -->
+                <g stroke="#64748b" stroke-width="1.5" fill="#0d1726">
+                  <rect x="206" y="206" width="52" height="22" rx="2" />
+                  <path d="M276 226 A18 18 0 0 1 312 226 Z" />
+                  <line x1="232" y1="156" x2="232" y2="206" />
+                  <line x1="220" y1="170" x2="244" y2="170" />
+                  <line x1="224" y1="184" x2="240" y2="184" />
+                </g>
+                <!-- Warm glowing station windows & beacon -->
+                <circle cx="232" cy="155" r="3" fill="#f43f5e" />
+                <g fill="#fbbf24" opacity="0.85">
+                  <rect x="214" y="213" width="6" height="5" />
+                  <rect x="225" y="213" width="6" height="5" />
+                  <rect x="242" y="213" width="6" height="5" />
+                </g>
+              </svg>
+
+              <div class="polar-hud">
                 <div>
-                    <div class="exp-item__role">Senior Backend Developer</div>
-                    <div class="exp-item__company">AppFox · Remote</div>
-                    <p class="exp-item__desc">
-                        Architected and maintained a distributed system of 10+ ASP.NET Core microservices
-                        (API Gateway/BFF, Identity, Inventory, Store, orchestration) on PostgreSQL,
-                        RabbitMQ/MassTransit, Redis, Docker and CI/CD.
-                    </p>
-                    <ul class="exp-item__bullets">
-                        <li>Cut data-access API latency by up to 50% by optimizing .NET hot paths, EF Core / PostgreSQL queries and response aggregation</li>
-                        <li>Built distributed transaction orchestration with MassTransit Saga across 4 services</li>
-                        <li>Designed Kubernetes deployment workflows with Helm, GitLab CI/CD, zero-downtime releases</li>
-                    </ul>
+                  <strong>STATION RASSVET-4</strong>
+                  <span>78°13'N · ANALOG TELEMETRY ACTIVE</span>
                 </div>
-            </article>
+                <div style="text-align: right;">
+                  <strong>UNITY 6 LTS</strong>
+                  <span>URP FORWARD+ · PC</span>
+                </div>
+              </div>
+            </div>
 
-            <article class="exp-item reveal">
-                <div class="exp-item__date">Mar 2023 – Oct 2025</div>
-                <div>
-                    <div class="exp-item__role">Full-Stack Developer</div>
-                    <div class="exp-item__company">Valletta Software Development · Remote</div>
-                    <p class="exp-item__desc">
-                        Designed a scalable modular monolith (ASP.NET Core, EF Core, PostgreSQL, Next.js, MinIO)
-                        applying clean architecture, DDD, event-driven processing and the outbox pattern.
-                    </p>
-                    <ul class="exp-item__bullets">
-                        <li>Integrated AI/ML with Semantic Kernel and Google Gemini: AI-generated plans, embeddings, and key handling for sensitive/regulated data</li>
-                        <li>AI operation logging, rationale tracking, PII masking and secure prompt/data handling</li>
-                        <li>Delivered document management, onboarding workflows, engagement analytics and authentication across 50+ REST endpoints</li>
-                    </ul>
-                </div>
-            </article>
-
-            <article class="exp-item reveal">
-                <div class="exp-item__date">Sep 2021 – Feb 2023</div>
-                <div>
-                    <div class="exp-item__role">C# / .NET Developer</div>
-                    <div class="exp-item__company">Empire of Bloom · Guangzhou, China</div>
-                    <p class="exp-item__desc">
-                        Instrument control &amp; telemetry platform for smart agriculture — the closest analogue
-                        to laboratory instrument software. Built an end-to-end IoT automation platform.
-                    </p>
-                    <ul class="exp-item__bullets">
-                        <li>Built the instrument/edge data layer: MQTT bridge, background workers, device authentication, telemetry buffering and REST ingestion</li>
-                        <li>Delivered real-time monitoring and control (SignalR live updates, Blazor operator UI) over telemetry, alerting and remote actuation</li>
-                        <li>Unified ASP.NET Core 6, PostgreSQL, EF Core, MQTT, Raspberry Pi edge services, Blazor Server, SignalR into a single workflow</li>
-                    </ul>
-                </div>
-            </article>
+            <div class="game-body">
+              <div class="game-meta">
+                <span>First-Person Arctic Survival Horror</span>
+                <span>PC · Solo Campaign (Co-op Planned)</span>
+              </div>
+              <h3 class="game-title">Polar Dawn</h3>
+              <p class="game-desc">
+                A grounded, no-combat first-person survival horror set on an isolated Soviet polar
+                research station. Survive the polar night through tactile analog instrumentation,
+                two-point verification rituals, and tense environmental storytelling.
+              </p>
+              <ul class="game-highlights">
+                <li>~4-hour atmospheric solo campaign built around physical gauges, radios &amp; power grids</li>
+                <li>Strict separation of deterministic C# / .NET 9 simulation logic and Unity 6 presentation</li>
+                <li>Fair checkpoint &amp; failure loop designed for tension without cheap jumpscares</li>
+              </ul>
+              <div class="tags">
+                <span class="tag">Unity 6 LTS</span>
+                <span class="tag">URP Forward+</span>
+                <span class="tag">C# / .NET 9</span>
+                <span class="tag">Blender</span>
+                <span class="tag">Deterministic Sim</span>
+              </div>
+              <div class="game-actions">
+                <span class="btn btn--disabled">Playable Build Coming Soon</span>
+                <a href="#contact" class="btn btn--ghost">Request Dev Build ↗</a>
+              </div>
+            </div>
+          </article>
         </div>
+      </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section class="section" id="projects">
-        <div class="container">
-            <div class="section__head reveal">
-                <span class="section__num">02</span>
-                <h2 class="section__title">Selected Projects</h2>
-                <div class="section__divider"></div>
-            </div>
-
-            <div class="projects-grid">
-                <!-- Experimento -->
-                <article class="project reveal">
-                    <div class="project__glow" style="background: var(--accent-blue); top: -50px; right: -50px;"></div>
-                    <div class="project__header">
-                        <div>
-                            <div class="project__name">Experimento</div>
-                            <span class="project__tag">AI / R&amp;D Co-pilot</span>
-                        </div>
-                        <a href="https://github.com/ddenvy/Experimento" class="project__link" target="_blank" rel="noopener noreferrer">
-                            github ↗
-                        </a>
-                    </div>
-                    <p class="project__desc">
-                        Intelligent platform for chemists, biologists, and pharmaceutical scientists —
-                        design formulations, predict synthesis success, toxicity and stability, run
-                        stress-test simulations with traceable rationale and immutable audit trail.
-                    </p>
-                    <div class="project__features">
-                        <div class="project__feature">AI-driven formulation &amp; prediction</div>
-                        <div class="project__feature">Traceable rationale &amp; audit trail</div>
-                        <div class="project__feature">Clean Architecture, domain layers</div>
-                        <div class="project__feature">Provider-agnostic AI (Semantic Kernel)</div>
-                    </div>
-                    <div class="project__stack">
-                        <span>.NET 10</span>
-                        <span>C#</span>
-                        <span>ASP.NET Core</span>
-                        <span>PostgreSQL</span>
-                        <span>pgvector</span>
-                        <span>RabbitMQ</span>
-                        <span>Semantic Kernel</span>
-                        <span>Next.js</span>
-                    </div>
-                </article>
-
-                <!-- Lab AI Assistant -->
-                <article class="project reveal">
-                    <div class="project__glow" style="background: var(--crimson); top: -50px; left: -50px;"></div>
-                    <div class="project__header">
-                        <div>
-                            <div class="project__name">Lab AI Assistant</div>
-                            <span class="project__tag">RAG / Lab Compliance</span>
-                        </div>
-                        <a href="https://github.com/ddenvy/Lab-ai-assist" class="project__link" target="_blank" rel="noopener noreferrer">
-                            github ↗
-                        </a>
-                    </div>
-                    <p class="project__desc">
-                        Retrieval-Augmented Generation (RAG) application for laboratory compliance
-                        assistance. Upload SOPs, instrument manuals, and regulatory documents, then
-                        ask questions with grounded answers and full audit trail.
-                    </p>
-                    <div class="project__features">
-                        <div class="project__feature">Document ingest with auto-chunking</div>
-                        <div class="project__feature">Grounded Q&amp;A with source citations</div>
-                        <div class="project__feature">Append-only audit journal &amp; PII masking</div>
-                        <div class="project__feature">Role-based access (Operator / Analyst / Admin)</div>
-                    </div>
-                    <div class="project__stack">
-                        <span>.NET 10</span>
-                        <span>C#</span>
-                        <span>Blazor Server</span>
-                        <span>SQLite</span>
-                        <span>Semantic Kernel</span>
-                        <span>Google Gemini</span>
-                        <span>Clean Architecture</span>
-                        <span>xUnit</span>
-                    </div>
-                </article>
-
-                <!-- Mini-CDS -->
-                <article class="project reveal">
-                    <div class="project__glow" style="background: #7c3aed; bottom: -50px; right: -50px;"></div>
-                    <div class="project__header">
-                        <div>
-                            <div class="project__name">Mini-CDS</div>
-                            <span class="project__tag">Lab Instrumentation</span>
-                        </div>
-                        <a href="https://github.com/ddenvy/Mini-CDS" class="project__link" target="_blank" rel="noopener noreferrer">
-                            github ↗
-                        </a>
-                    </div>
-                    <p class="project__desc">
-                        A minimal chromatography data system (CDS) with 21 CFR Part 11 and ALCOA+
-                        data integrity support. Real-time signal acquisition, DSP, peak detection,
-                        electronic signatures, and append-only audit trail with hash-chain integrity.
-                    </p>
-                    <div class="project__features">
-                        <div class="project__feature">Real-time acquisition &amp; live chart</div>
-                        <div class="project__feature">Signal processing &amp; peak detection</div>
-                        <div class="project__feature">Electronic signatures (21 CFR Part 11)</div>
-                        <div class="project__feature">Append-only DB with hash-chain audit</div>
-                        <div class="project__feature">MQTT instrument integration</div>
-                        <div class="project__feature">PDF / CSV reporting</div>
-                    </div>
-                    <div class="project__stack">
-                        <span>.NET 10</span>
-                        <span>WPF</span>
-                        <span>MVVM</span>
-                        <span>SQLite</span>
-                        <span>MQTTnet</span>
-                        <span>ScottPlot</span>
-                        <span>QuestPDF</span>
-                        <span>Argon2id</span>
-                    </div>
-                </article>
-            </div>
+    <!-- APPROACH / CRAFT -->
+    <section class="section" id="approach">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <div class="section__eyebrow">02 / Engineering Meets Design</div>
+            <h2 class="section__title">How I Build Games</h2>
+          </div>
+          <p class="section__sub">
+            Blending hands-on game feel with production software architecture for smooth real-device performance.
+          </p>
         </div>
-    </section>
 
-    <!-- EDUCATION -->
-    <section class="section" id="education">
-        <div class="container">
-            <div class="section__head reveal">
-                <span class="section__num">03</span>
-                <h2 class="section__title">Education</h2>
-                <div class="section__divider"></div>
-            </div>
-
-            <div class="edu-item reveal">
-                <div class="edu-item__row">
-                    <div class="edu-item__date">2024 – 2026</div>
-                    <div>
-                        <div class="edu-item__degree">M.Sc. Software Engineering</div>
-                        <div class="edu-item__school">Moscow Engineering Physics Institute (MEPhI)</div>
-                        <div class="edu-item__gpa">GPA 3.8 / 4.0</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="edu-item reveal">
-                <div class="edu-item__row">
-                    <div class="edu-item__date">2011 – 2015</div>
-                    <div>
-                        <div class="edu-item__degree">B.Sc. Agronomy</div>
-                        <div class="edu-item__school">Peoples' Friendship University of Russia (RUDN)</div>
-                        <div class="edu-item__gpa">GPA 3.1 / 4.0</div>
-                    </div>
-                </div>
-            </div>
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar__num">01 / MOBILE &amp; WECHAT NATIVE</div>
+            <h3 class="pillar__title">Real-Device First Architecture</h3>
+            <p class="pillar__desc">
+              Single-canvas WebGL &amp; Canvas 2D UI pipelines with subpackaged &lt;4 MB main bundles,
+              GPU sprite sheets, safe-area layout, and Tencent compliance baked in from day one.
+            </p>
+          </div>
+          <div class="pillar">
+            <div class="pillar__num">02 / GAME FEEL &amp; BALANCE</div>
+            <h3 class="pillar__title">Tactile, Honest Core Loops</h3>
+            <p class="pillar__desc">
+              Responsive touch controls, hitstop, hand-painted VFX, readable multi-phase boss
+              telegraphs, and fair F2P progression paired with voluntary rewarded-video monetization.
+            </p>
+          </div>
+          <div class="pillar">
+            <div class="pillar__num">03 / SYSTEMS ENGINEERING</div>
+            <h3 class="pillar__title">Testable, Scalable Codebases</h3>
+            <p class="pillar__desc">
+              5+ years of C# / .NET systems engineering applied to deterministic Unity 6 simulations,
+              automated Playwright smoke tests, and fast iteration across web, WeChat, and PC.
+            </p>
+          </div>
         </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section class="section" id="skills">
-        <div class="container">
-            <div class="section__head reveal">
-                <span class="section__num">04</span>
-                <h2 class="section__title">Skills</h2>
-                <div class="section__divider"></div>
-            </div>
-
-            <div class="skills-group reveal">
-                <div class="skills-group__label">Languages &amp; Backend</div>
-                <div class="skills-tags">
-                    <span>C#</span>
-                    <span>.NET 6–10</span>
-                    <span>ASP.NET Core</span>
-                    <span>EF Core</span>
-                    <span>gRPC</span>
-                    <span>SignalR</span>
-                    <span>REST</span>
-                    <span>Go</span>
-                </div>
-            </div>
-
-            <div class="skills-group reveal">
-                <div class="skills-group__label">Desktop &amp; UI</div>
-                <div class="skills-tags">
-                    <span>WPF</span>
-                    <span>MVVM</span>
-                    <span>WinForms</span>
-                    <span>Blazor</span>
-                    <span>ScottPlot</span>
-                    <span>OxyPlot</span>
-                </div>
-            </div>
-
-            <div class="skills-group reveal">
-                <div class="skills-group__label">Instrument &amp; Lab</div>
-                <div class="skills-tags">
-                    <span>MQTT</span>
-                    <span>OPC UA</span>
-                    <span>SiLA 2</span>
-                    <span>Edge connectivity</span>
-                    <span>Telemetry ingestion</span>
-                    <span>Raspberry Pi</span>
-                    <span>AnIML</span>
-                </div>
-            </div>
-
-            <div class="skills-group reveal">
-                <div class="skills-group__label">Signal Processing</div>
-                <div class="skills-tags">
-                    <span>Math.NET Numerics</span>
-                    <span>Filtering</span>
-                    <span>FFT</span>
-                    <span>Peak detection</span>
-                    <span>Baseline correction</span>
-                    <span>Time-series</span>
-                </div>
-            </div>
-
-            <div class="skills-group reveal">
-                <div class="skills-group__label">Data Integrity</div>
-                <div class="skills-tags">
-                    <span>Audit trails</span>
-                    <span>ALCOA+</span>
-                    <span>21 CFR Part 11</span>
-                    <span>EU Annex 11</span>
-                    <span>GAMP 5</span>
-                    <span>PII masking</span>
-                </div>
-            </div>
-
-            <div class="skills-group reveal">
-                <div class="skills-group__label">AI &amp; LLM</div>
-                <div class="skills-tags">
-                    <span>Semantic Kernel</span>
-                    <span>LangGraph</span>
-                    <span>RAG</span>
-                    <span>Embeddings</span>
-                    <span>Google Gemini</span>
-                    <span>OpenAI</span>
-                </div>
-            </div>
-
-            <div class="skills-group reveal">
-                <div class="skills-group__label">Cloud &amp; Infra</div>
-                <div class="skills-tags">
-                    <span>Azure</span>
-                    <span>Docker</span>
-                    <span>Kubernetes</span>
-                    <span>Prometheus</span>
-                    <span>GitLab CI/CD</span>
-                    <span>GitHub Actions</span>
-                </div>
-            </div>
-
-            <div class="skills-group reveal">
-                <div class="skills-group__label">Databases &amp; Messaging</div>
-                <div class="skills-tags">
-                    <span>PostgreSQL</span>
-                    <span>SQLite</span>
-                    <span>Redis</span>
-                    <span>SQL Server</span>
-                    <span>Cosmos DB</span>
-                    <span>RabbitMQ</span>
-                    <span>MassTransit</span>
-                    <span>Kafka</span>
-                </div>
-            </div>
-        </div>
+      </div>
     </section>
 
     <!-- CONTACT -->
     <section class="section" id="contact">
-        <div class="container">
-            <div class="section__head reveal">
-                <span class="section__num">05</span>
-                <h2 class="section__title">Contact</h2>
-                <div class="section__divider"></div>
-            </div>
+      <div class="container">
+        <div class="contact-box">
+          <div>
+            <div class="section__eyebrow">03 / Contact</div>
+            <h2>Let’s talk games, publishing, or engineering.</h2>
+            <p>
+              Open to WeChat / mobile publishing partnerships, indie collaborations, and senior
+              game or systems engineering roles. Based in China and collaborating worldwide.
+            </p>
+          </div>
 
-            <div class="contact-card reveal">
-                <p class="contact-card__text">
-                    Targeting <strong>lab / agro / biotech software</strong> — where domain knowledge
-                    plus reliable engineering is rare. Open to international roles in scientific
-                    instrumentation, LIMS / ELN, lab automation, and AI-integrated R&amp;D platforms.
-                </p>
-                <div class="contact-grid">
-                    <div class="contact-item">
-                        <span class="contact-item__label">Email</span>
-                        <a href="mailto:danil.lobanov@outlook.com" class="contact-item__value">danil.lobanov@outlook.com</a>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-item__label">Phone</span>
-                        <a href="tel:+8613237645810" class="contact-item__value">+86 132 3764 5810</a>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-item__label">LinkedIn</span>
-                        <a href="https://linkedin.com/in/envydany" target="_blank" rel="noopener noreferrer" class="contact-item__value">linkedin.com/in/envydany</a>
-                    </div>
-                    <div class="contact-item">
-                        <span class="contact-item__label">GitHub</span>
-                        <a href="https://github.com/ddenvy" target="_blank" rel="noopener noreferrer" class="contact-item__value">github.com/ddenvy</a>
-                    </div>
-                </div>
-                <div style="margin-top: 2rem;">
-                    <a href="Danil-Lobanov-CSharp-Lab.pdf" download="Danil-Lobanov-CSharp-Lab.pdf" class="btn btn--primary">
-                        <span>Download Resume PDF</span>
-                        <span>↓</span>
-                    </a>
-                </div>
-            </div>
+          <div class="contact-links">
+            <a href="mailto:danil.lobanov@outlook.com" class="contact-tile">
+              <div class="contact-tile__k">Email</div>
+              <div class="contact-tile__v">danil.lobanov@outlook.com</div>
+            </a>
+            <a href="https://github.com/ddenvy" class="contact-tile" target="_blank" rel="noopener noreferrer">
+              <div class="contact-tile__k">GitHub</div>
+              <div class="contact-tile__v">github.com/ddenvy ↗</div>
+            </a>
+            <a href="https://linkedin.com/in/envydany" class="contact-tile" target="_blank" rel="noopener noreferrer">
+              <div class="contact-tile__k">LinkedIn</div>
+              <div class="contact-tile__v">linkedin.com/in/envydany ↗</div>
+            </a>
+            <a href="./Danil_Lobanov_Resume.pdf" class="contact-tile" target="_blank" rel="noopener noreferrer">
+              <div class="contact-tile__k">Resume</div>
+              <div class="contact-tile__v">Download PDF ↗</div>
+            </a>
+          </div>
         </div>
+      </div>
     </section>
-</main>
+  </main>
 
-<footer class="footer">
-    <div class="container">
-        <p class="footer__text">
-            Built with <span class="footer__heart">♥</span> by Danil Lobanov · © 2026
-        </p>
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span>© 2026 Danil Lobanov · ddenvy.tech</span>
+      <div class="footer__links">
+        <a href="#games">Games</a>
+        <a href="./cv/">Engineering CV</a>
+        <a href="./Danil_Lobanov_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume PDF</a>
+        <a href="https://github.com/ddenvy" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
     </div>
-</footer>
-
-<script>
-    // Scroll reveal animation
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry, index) => {
-            if (entry.isIntersecting) {
-                // Stagger siblings slightly
-                const delay = Array.from(entry.target.parentElement?.children || []).indexOf(entry.target) * 80;
-                entry.target.style.transitionDelay = `${Math.min(delay, 400)}ms`;
-                entry.target.classList.add('is-visible');
-                observer.unobserve(entry.target);
-            }
-        });
-    }, observerOptions);
-
-    document.querySelectorAll('.reveal').forEach(el => {
-        observer.observe(el);
-    });
-
-    // Magnetic cursor glow on project cards
-    document.querySelectorAll('.project').forEach(card => {
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const glow = card.querySelector('.project__glow');
-            if (glow) {
-                glow.style.left = `${x - 100}px`;
-                glow.style.top = `${y - 100}px`;
-            }
-        });
-    });
-</script>
-
+  </footer>
 </body>
 </html>
