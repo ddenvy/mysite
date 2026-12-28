@@ -570,8 +570,10 @@
     }
     .polar-stage {
       position: relative;
+      min-width: 0;
       min-height: 320px;
-      padding: 28px;
+      padding: 58px 14px 14px;
+      gap: 14px;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
@@ -591,6 +593,16 @@
       opacity: 0.85;
       pointer-events: none;
     }
+    .polar-stage video {
+      position: relative;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 20 / 9;
+      margin: auto 0;
+      border-radius: 12px;
+      background: #000;
+    }
+    .polar-stage video::cue { font-size: clamp(13px, 1.25vw, 18px); }
     .polar-hud {
       position: relative;
       z-index: 2;
@@ -967,7 +979,7 @@
             </div>
           </article>
 
-          <!-- GAME 3: POLAR DAWN (UPCOMING — ready to drop in images/games/polar-dawn.jpg + Steam/Demo URL) -->
+          <!-- GAME 3: POLAR DAWN -->
           <article class="game-card game-card--wide" style="--accent: var(--ice);">
             <div class="polar-stage">
               <span class="status-badge status-badge--dev">
@@ -1025,6 +1037,13 @@
                   <rect x="242" y="213" width="6" height="5" />
                 </g>
               </svg>
+
+              <video controls playsinline preload="none" width="1440" height="648"
+                     poster="./media/polar-dawn/cover.jpg" aria-label="Polar Dawn concept teaser in English">
+                <source src="./media/polar-dawn/teaser.mp4" type="video/mp4" />
+                <track kind="captions" srclang="en" label="English" src="./media/polar-dawn/en.vtt" />
+                <a href="./media/polar-dawn/teaser.mp4">Watch the Polar Dawn teaser</a>
+              </video>
 
               <div class="polar-hud">
                 <div>
