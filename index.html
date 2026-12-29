@@ -6,7 +6,7 @@
   <title>Danil Lobanov — Indie Game Developer</title>
   <meta
     name="description"
-    content="Game portfolio of Danil Lobanov — indie game developer building 3D/2D WebGL & WeChat Mini Games and Unity 6 PC experiences: Sakura Blade Squad, Steal the Golden Egg, and Polar Dawn."
+    content="Independent game developer Danil Lobanov: three self-developed projects built from scratch, with playable browser demos, gameplay footage, and an upcoming Unity 6 PC game."
   />
   <meta property="og:title" content="Danil Lobanov — Indie Game Developer" />
   <meta
@@ -503,6 +503,48 @@
       color: var(--text-soft);
       margin-bottom: 16px;
     }
+    .game-contribution {
+      margin-bottom: 18px;
+      padding: 11px 13px;
+      border-left: 2px solid var(--accent, var(--sakura));
+      border-radius: 0 8px 8px 0;
+      background: rgba(255, 255, 255, 0.035);
+      font-size: 0.855rem;
+      color: var(--text-soft);
+    }
+    .game-contribution strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+    .game-capture {
+      margin: 0 0 18px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: rgba(7, 9, 15, 0.55);
+    }
+    .game-capture video {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 360px;
+      margin: 0 auto;
+      border-radius: 8px;
+      background: #05070d;
+      object-fit: contain;
+    }
+    .game-capture figcaption {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 0 0 10px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+    }
+    .game-capture figcaption strong { color: var(--text); }
     .game-highlights {
       list-style: none;
       display: grid;
@@ -799,10 +841,11 @@
               Building <span>tactile games</span> for mobile, web &amp; PC.
             </h1>
             <p class="hero__lead">
-              I design, engineer, and ship complete games from scratch — from subpackaged
+              I independently design and develop my games from scratch, from subpackaged
               <strong>3D &amp; 2D WeChat Mini Games</strong> with instant browser demos to
-              <strong>Unity 6</strong> atmospheric PC survival horror, backed by 5+ years of
-              production C# / .NET systems engineering.
+              an atmospheric <strong>Unity 6</strong> PC survival horror in active development.
+              I own the gameplay and technical implementation end to end, backed by 5+ years
+              of production C# / .NET systems engineering.
             </p>
             <div class="cta-row">
               <a href="#games" class="btn btn--primary">Play Live Demos ↓</a>
@@ -854,7 +897,7 @@
             <h2 class="section__title">Games &amp; Playable Demos</h2>
           </div>
           <p class="section__sub">
-            Launch both mobile/web titles directly in your browser — no install required.
+            Three independent projects built from scratch. Watch the gameplay or launch either mobile/web demo directly in your browser; no install required.
           </p>
         </div>
 
@@ -886,6 +929,19 @@
                 High-tempo 3D anime horde runner built in Three.js with painted shrine stages,
                 three distinct heroines, and three-phase dodge-and-counter boss duels.
               </p>
+              <p class="game-contribution">
+                <strong>Solo development · My contribution</strong>
+                Built from scratch: 3D runner gameplay, combat and boss logic, Canvas UI,
+                and a separate WeChat-compatible build.
+              </p>
+              <figure class="game-capture">
+                <figcaption><strong>Gameplay capture</strong><span>Actual browser demo footage</span></figcaption>
+                <video controls playsinline preload="none" width="450" height="800" poster="./media/gameplay/sakura-poster.jpg"
+                       aria-label="Sakura Blade Squad real gameplay recording">
+                  <source src="./media/gameplay/sakura-gameplay.mp4" type="video/mp4" />
+                  <a href="./media/gameplay/sakura-gameplay.mp4">Watch Sakura Blade Squad gameplay</a>
+                </video>
+              </figure>
               <ul class="game-highlights">
                 <li>10 handcrafted biomes, 50 stage-specific anime monsters &amp; 10 unique bosses</li>
                 <li>3-phase boss battles with ground telegraphs, parry windows &amp; auto-counters</li>
@@ -946,6 +1002,19 @@
                 Snappy top-down heist arcade designed natively for WeChat Mini Games — outsmart
                 patrolling guards, dive into stealth ponds, and haul golden eggs back to safety.
               </p>
+              <p class="game-contribution">
+                <strong>Solo development · My contribution</strong>
+                Built from scratch: stealth and enemy behavior, hybrid touch controls,
+                feedback and progression systems, and the Canvas 2D browser and WeChat builds.
+              </p>
+              <figure class="game-capture">
+                <figcaption><strong>Gameplay capture</strong><span>Actual browser demo footage</span></figcaption>
+                <video controls playsinline preload="none" width="648" height="1056" poster="./media/gameplay/egg-poster.jpg"
+                       aria-label="Steal the Golden Egg real gameplay recording">
+                  <source src="./media/gameplay/egg-gameplay.mp4" type="video/mp4" />
+                  <a href="./media/gameplay/egg-gameplay.mp4">Watch Steal the Golden Egg gameplay</a>
+                </video>
+              </figure>
               <ul class="game-highlights">
                 <li>Zero-friction hybrid controls: tap-to-run seamlessly morphs into a floating stick</li>
                 <li>Expressive game feel: hitstop, ragdoll knockback, guard rage states &amp; comic VO</li>
@@ -1067,6 +1136,12 @@
                 A grounded, no-combat first-person survival horror set on an isolated Soviet polar
                 research station. Survive the polar night through tactile analog instrumentation,
                 two-point verification rituals, and tense environmental storytelling.
+              </p>
+              <p class="game-contribution">
+                <strong>Solo development · My contribution</strong>
+                My original PC project, built independently from scratch. I own game design,
+                the deterministic C# simulation and Unity presentation architecture. In active development;
+                the concept teaser is not a released gameplay build.
               </p>
               <ul class="game-highlights">
                 <li>~4-hour atmospheric solo campaign built around physical gauges, radios &amp; power grids</li>
